@@ -27,7 +27,7 @@
   gap: 0.375rem;
   text-align: center;
   color: var(--color-border);
-  font-size: var(--eh-font-size-small);
+  font-size: var(--wf-font-size-small);
 }
 /* the line from the step before to this one */
 .stepper .step + .step::before {
@@ -123,13 +123,13 @@
 /* Next while the wizard goes to the next step: a small turning ring (a second click is ignored by the wizard) */
 .frame-button.busy {
   position: relative;
-  padding-right: calc(var(--eh-spacing-larger) + 1.25rem);
+  padding-right: calc(var(--wf-spacing-larger) + 1.25rem);
   cursor: progress;
 }
 .frame-button.busy::after {
   content: "";
   position: absolute;
-  right: var(--eh-spacing-regular);
+  right: var(--wf-spacing-regular);
   top: 50%;
   width: 0.875rem;
   height: 0.875rem;
@@ -147,13 +147,13 @@
 
 /* on a phone Back and Next stay at the bottom of the screen while a long step scrolls */
 @media (max-width: 30em) {
-  .eh-wizard-buttons {
+  .wf-wizard-buttons {
     position: sticky;
     bottom: 0;
     z-index: 1;
-    margin-left: calc(-1 * var(--eh-spacing-regular));
-    margin-right: calc(-1 * var(--eh-spacing-regular));
-    padding: var(--eh-spacing-smaller) var(--eh-spacing-regular);
+    margin-left: calc(-1 * var(--wf-spacing-regular));
+    margin-right: calc(-1 * var(--wf-spacing-regular));
+    padding: var(--wf-spacing-smaller) var(--wf-spacing-regular);
     background-color: var(--color-white);
     box-shadow: 0 -0.25rem 0.75rem var(--color-shadow);
   }
@@ -169,10 +169,10 @@
   }
 }
 
-/* Back and Next: the framework's buttons (eh-button), Back with a line instead of a fill */
+/* Back and Next: the framework's buttons (wf-button), Back with a line instead of a fill */
 .frame-button {
   min-height: 2.5rem;
-  padding: 0 var(--eh-spacing-larger);
+  padding: 0 var(--wf-spacing-larger);
 }
 .frame-button.back {
   background-color: var(--color-white) !important;
@@ -188,7 +188,7 @@
 
 /* the look: the background behind the page (its colours or photo are set by the .js file) */
 .look {
-  padding: var(--eh-spacing-larger);
+  padding: var(--wf-spacing-larger);
   border-radius: var(--border-box-radius);
   background-position: center;
   background-size: cover;
@@ -209,13 +209,13 @@
 @media (max-width: 30em) {
   /* on a phone: less room around the fields */
   .look {
-    padding: var(--eh-spacing-smaller);
+    padding: var(--wf-spacing-smaller);
   }
   .look-none {
     padding: 0;
   }
   .sheet.card .sheet-content {
-    padding: var(--eh-spacing-regular);
+    padding: var(--wf-spacing-regular);
   }
 }
 .sheet {
@@ -228,9 +228,9 @@
   display: flex;
   flex-direction: column;
 }
-.sheet-content > .eh-wizard-buttons {
+.sheet-content > .wf-wizard-buttons {
   margin-top: auto !important;
-  padding-top: var(--eh-spacing-larger);
+  padding-top: var(--wf-spacing-larger);
 }
 
 /* the fields on a white card */
@@ -240,7 +240,7 @@
   box-shadow: 0 0.5rem 1.5rem var(--color-shadow);
 }
 .sheet.card .sheet-content {
-  padding: var(--eh-spacing-larger);
+  padding: var(--wf-spacing-larger);
 }
 
 /* the photo above the fields: as wide as the card, cut to the same height on every page */

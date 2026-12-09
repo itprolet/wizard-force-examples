@@ -188,7 +188,7 @@ export default class CarRentalFrame extends LightningElement {
   }
 
   get nextClass() {
-    return `slds-button eh-button frame-button active${this.busy ? " busy" : ""}`;
+    return `slds-button wf-button frame-button active${this.busy ? " busy" : ""}`;
   }
 
   get ariaBusy() {

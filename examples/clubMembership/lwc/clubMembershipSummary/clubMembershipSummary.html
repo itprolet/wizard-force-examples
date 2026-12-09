@@ -9,11 +9,11 @@
     errors={errors}
     hide-buttons
   >
-    <article class="eh-page">
+    <article class="wf-page">
       <section class="slds-m-around_medium">
         <!-- the step's title, and Edit: back to that step to change its answers -->
         <div class="summary-head">
-          <h2 class="eh-header eh-divider">
+          <h2 class="wf-header wf-divider">
             {_l.ClubMembership_pag_applicant}
           </h2>
           <template lwc:if={canEdit}>
@@ -98,7 +98,7 @@
       <section class="slds-m-around_medium">
         <!-- the step's title, and Edit: back to that step to change its answers -->
         <div class="summary-head">
-          <h2 class="eh-header eh-divider">
+          <h2 class="wf-header wf-divider">
             {_l.ClubMembership_pag_membership}
           </h2>
           <template lwc:if={canEdit}>
@@ -171,7 +171,7 @@
       <section class="slds-m-around_medium">
         <!-- the step's title, and Edit: back to that step to change its answers -->
         <div class="summary-head">
-          <h2 class="eh-header eh-divider">{_l.ClubMembership_pag_payment}</h2>
+          <h2 class="wf-header wf-divider">{_l.ClubMembership_pag_payment}</h2>
           <template lwc:if={canEdit}>
             <button
               type="button"
@@ -216,7 +216,7 @@
       <section class="slds-m-around_medium">
         <!-- the step's title, and Edit: back to that step to change its answers -->
         <div class="summary-head">
-          <h2 class="eh-header eh-divider">{_l.ClubMembership_pag_company}</h2>
+          <h2 class="wf-header wf-divider">{_l.ClubMembership_pag_company}</h2>
           <template lwc:if={canEdit}>
             <button
               type="button"
@@ -299,7 +299,7 @@
           <div class="slds-m-top_medium">
             <button
               type="button"
-              class="slds-button eh-button summary-button active"
+              class="slds-button wf-button summary-button active"
               onclick={startNew}
             >
               {_l.ClubMembership_act_startAgain}
@@ -315,12 +315,12 @@
           ></prolet-input-checkbox>
 
           <div
-            class="eh-wizard-buttons slds-grid slds-grid_align-spread slds-m-top_large"
+            class="wf-wizard-buttons slds-grid slds-grid_align-spread slds-m-top_large"
           >
-            <!-- plain buttons in the framework's button style (eh-button): Back with a line instead of a fill, see the stylesheet -->
+            <!-- plain buttons in the framework's button style (wf-button): Back with a line instead of a fill, see the stylesheet -->
             <button
               type="button"
-              class="slds-button eh-button summary-button back"
+              class="slds-button wf-button summary-button back"
               onclick={handleBack}
               disabled={isSubmitting}
             >

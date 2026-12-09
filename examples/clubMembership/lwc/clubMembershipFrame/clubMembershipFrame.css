@@ -43,13 +43,13 @@
 /* Next while the wizard goes to the next step: a small turning ring (a second click is ignored by the wizard) */
 .frame-button.busy {
   position: relative;
-  padding-right: calc(var(--eh-spacing-larger) + 1.25rem);
+  padding-right: calc(var(--wf-spacing-larger) + 1.25rem);
   cursor: progress;
 }
 .frame-button.busy::after {
   content: "";
   position: absolute;
-  right: var(--eh-spacing-regular);
+  right: var(--wf-spacing-regular);
   top: 50%;
   width: 0.875rem;
   height: 0.875rem;
@@ -67,13 +67,13 @@
 
 /* on a phone Back and Next stay at the bottom of the screen while a long step scrolls */
 @media (max-width: 30em) {
-  .eh-wizard-buttons {
+  .wf-wizard-buttons {
     position: sticky;
     bottom: 0;
     z-index: 1;
-    margin-left: calc(-1 * var(--eh-spacing-regular));
-    margin-right: calc(-1 * var(--eh-spacing-regular));
-    padding: var(--eh-spacing-smaller) var(--eh-spacing-regular);
+    margin-left: calc(-1 * var(--wf-spacing-regular));
+    margin-right: calc(-1 * var(--wf-spacing-regular));
+    padding: var(--wf-spacing-smaller) var(--wf-spacing-regular);
     background-color: var(--color-white);
     box-shadow: 0 -0.25rem 0.75rem var(--color-shadow);
   }
@@ -89,10 +89,10 @@
   }
 }
 
-/* Back and Next: the framework's buttons (eh-button), Back with a line instead of a fill */
+/* Back and Next: the framework's buttons (wf-button), Back with a line instead of a fill */
 .frame-button {
   min-height: 2.5rem;
-  padding: 0 var(--eh-spacing-larger);
+  padding: 0 var(--wf-spacing-larger);
 }
 .frame-button.back {
   background-color: var(--color-white) !important;

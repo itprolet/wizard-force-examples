@@ -2,36 +2,36 @@
 @import "prolet/styles";
 
 .tiles-field {
-  margin: 0 0 var(--eh-spacing-regular);
+  margin: 0 0 var(--wf-spacing-regular);
   padding: 0;
   border: none;
 }
-/* the label as the framework's fields have it (eh-input-label), with a little room below */
+/* the label as the framework's fields have it (wf-input-label), with a little room below */
 .tiles-label {
-  margin-bottom: var(--eh-spacing-smallest);
+  margin-bottom: var(--wf-spacing-smallest);
 }
 .tiles {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
-  gap: var(--eh-spacing-small);
+  gap: var(--wf-spacing-small);
 }
 .tile {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: var(--eh-spacing-smaller);
-  padding: var(--eh-spacing-small);
+  gap: var(--wf-spacing-smaller);
+  padding: var(--wf-spacing-small);
   border: 2px solid var(--color-border-light);
   border-radius: var(--border-box-radius);
   background-color: var(--color-white);
   color: var(--color-regular);
   font: inherit;
-  font-size: var(--eh-font-size-regular);
+  font-size: var(--wf-font-size-regular);
   text-align: center;
   cursor: pointer;
   transition:
-    border-color var(--eh-duration),
-    box-shadow var(--eh-duration);
+    border-color var(--wf-duration),
+    box-shadow var(--wf-duration);
 }
 .tile:hover {
   border-color: var(--color-border);
@@ -68,9 +68,9 @@
   font-weight: bold;
 }
 .tiles-error {
-  margin-top: var(--eh-spacing-smallest);
+  margin-top: var(--wf-spacing-smallest);
   color: var(--color-error);
-  font-size: var(--eh-font-size-small);
+  font-size: var(--wf-font-size-small);
 }
 
 /* the chosen tile gets a small check mark; a tile lifts a little under the mouse */

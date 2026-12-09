@@ -30,9 +30,9 @@
 
 /* WIZARD-MAKER:sections (the look of the sections; change it with "npm run make style") */
 .wm-box {
-  margin-bottom: var(--eh-spacing-larger);
-  padding: var(--eh-spacing-small) var(--eh-spacing-larger)
-    var(--eh-spacing-larger);
+  margin-bottom: var(--wf-spacing-larger);
+  padding: var(--wf-spacing-small) var(--wf-spacing-larger)
+    var(--wf-spacing-larger);
   border: 1px solid var(--color-border-light);
   border-radius: var(--border-box-radius);
   background-color: var(--color-white);

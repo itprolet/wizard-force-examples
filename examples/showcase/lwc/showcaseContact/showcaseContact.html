@@ -1,11 +1,18 @@
 <template>
-  <article class="eh-page">
+  <article class="wf-page">
     <section>
       <div class="slds-grid slds-gutters_x-small slds-wrap">
         <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
+          <!--
+            autocomplete: what the browser may fill in (the name, the e-mail, the phone, …);
+            without it a field is not filled. enterkeyhint: the Enter key of a phone's keyboard.
+            inputmode and autocapitalize choose the keyboard (type="email" and "tel" do it here).
+          -->
           <prolet-input-text
             label={_l.Showcase_lbl_firstName}
             name="firstName"
+            autocomplete="given-name"
+            enterkeyhint="next"
             value={data.firstName}
             onchange={handleChange}
             required={_required.firstName}
@@ -18,6 +25,8 @@
           <prolet-input-text
             label={_l.Showcase_lbl_lastName}
             name="lastName"
+            autocomplete="family-name"
+            enterkeyhint="next"
             value={data.lastName}
             onchange={handleChange}
             required={_required.lastName}
@@ -36,6 +45,9 @@
           <prolet-input-text
             label={_l.Showcase_lbl_email}
             name="email"
+            autocomplete="email"
+            autocapitalize="off"
+            enterkeyhint="next"
             type="email"
             value={data.email}
             onchange={handleChange}
@@ -55,6 +67,8 @@
           <prolet-input-text
             label={_l.Showcase_lbl_phone}
             name="phone"
+            autocomplete="tel"
+            enterkeyhint="next"
             type="tel"
             value={data.phone}
             onchange={handleChange}
@@ -70,6 +84,8 @@
           <prolet-input-text
             label={_l.Showcase_lbl_company}
             name="company"
+            autocomplete="organization"
+            enterkeyhint="next"
             value={data.company}
             onchange={handleChange}
             read-only={_readOnly.company}

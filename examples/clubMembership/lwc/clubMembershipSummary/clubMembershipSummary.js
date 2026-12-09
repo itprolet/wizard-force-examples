@@ -95,7 +95,7 @@ export default class ClubMembershipSummary extends LightningElement {
 
   /** Submit while its request runs: disabled, with a turning ring (see the summary's CSS) */
   get submitClass() {
-    return `slds-button eh-button summary-button active${this.isSubmitting ? " busy" : ""}`;
+    return `slds-button wf-button summary-button active${this.isSubmitting ? " busy" : ""}`;
   }
 
   get submitBusy() {

@@ -119,7 +119,7 @@ export default class ClubMembershipFrame extends LightningElement {
   }
 
   get nextClass() {
-    return `slds-button eh-button frame-button active${this.busy ? " busy" : ""}`;
+    return `slds-button wf-button frame-button active${this.busy ? " busy" : ""}`;
   }
 
   get ariaBusy() {
@@ -192,7 +192,9 @@ export default class ClubMembershipFrame extends LightningElement {
       page: step.page,
       number: index + 1,
       label: this.text(step),
-      className: index < current ? "step passed" : "step"
+      className: index < current ? "step passed" : "step",
+      // only a step before the current one can be pressed (the others are disabled buttons)
+      clickable: index < current
     }));
   }
 
