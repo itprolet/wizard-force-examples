@@ -15,16 +15,18 @@ The smallest working wizard: install the package, deploy the vacation example, p
 
 ## 1. Install the Package
 
-Install the Wizard Framework package, version 0.2.0 (`04tgK000000blftQAA`), into a sandbox, a developer org or a scratch org, from its install link or with the CLI:
+Install the Wizard Framework package, version 0.2.0 (`04tgK000000eebRQAQ`), into a sandbox, a developer org or a scratch org, from its install link or with the CLI:
 
-- a production or developer org: [https://login.salesforce.com/packaging/installPackage.apexp?p0=04tgK000000blftQAA](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tgK000000blftQAA)
-- a sandbox: [https://test.salesforce.com/packaging/installPackage.apexp?p0=04tgK000000blftQAA](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tgK000000blftQAA)
+- a production or developer org: [https://login.salesforce.com/packaging/installPackage.apexp?p0=04tgK000000eebRQAQ](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tgK000000eebRQAQ)
+- a sandbox: [https://test.salesforce.com/packaging/installPackage.apexp?p0=04tgK000000eebRQAQ](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tgK000000eebRQAQ)
 
 The org needs **Lightning Web Security** (Setup › Session Settings › "Use Lightning Web Security for Lightning web components and Aura components", on by default in new orgs): with Lightning Locker no wizard loads in Lightning Experience, with or without a table (see [Troubleshooting](troubleshooting.md)).
 
 ```bash
-sf package install --target-org <your org> --package 04tgK000000blftQAA --wait 20
+sf package install --target-org <your org> --package 04tgK000000eebRQAQ --wait 20
 ```
+
+The examples of this repo need this version or a later one: they use its `wf-` CSS classes, its icon names and `prolet__Wizard_Constant__mdt`. A beta from before (0.2.0.6 and older) does not deploy them; uninstall it first, because a beta cannot be upgraded.
 
 The package's namespace is `prolet`. Then give the users who fill in wizards the package's permission set:
 
