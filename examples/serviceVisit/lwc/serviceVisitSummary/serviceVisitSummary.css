@@ -6,7 +6,7 @@
 .summary-head {
   display: flex;
   align-items: center;
-  gap: var(--eh-spacing-regular);
+  gap: var(--wf-spacing-regular);
 }
 .summary-head > h2 {
   flex: 1 1 auto;
@@ -14,17 +14,17 @@
 }
 .summary-edit {
   flex: none;
-  padding: var(--eh-spacing-smallest) var(--eh-spacing-small);
+  padding: var(--wf-spacing-smallest) var(--wf-spacing-small);
   border: 1px solid transparent;
   border-radius: var(--border-button-radius);
   background: none;
   color: var(--color-regular);
   font: inherit;
-  font-size: var(--eh-font-size-small);
+  font-size: var(--wf-font-size-small);
   font-weight: bold;
   text-decoration: underline;
   cursor: pointer;
-  transition: background-color var(--eh-duration);
+  transition: background-color var(--wf-duration);
 }
 .summary-edit:hover,
 .summary-edit:focus-visible {
@@ -32,10 +32,10 @@
   text-decoration: none;
 }
 
-/* Back and Submit: the framework's buttons (eh-button), Back with a line instead of a fill */
+/* Back and Submit: the framework's buttons (wf-button), Back with a line instead of a fill */
 .summary-button {
   min-height: 2.5rem;
-  padding: 0 var(--eh-spacing-larger);
+  padding: 0 var(--wf-spacing-larger);
 }
 .summary-button.back {
   background-color: var(--color-white) !important;
@@ -45,13 +45,13 @@
 /* Submit while its request runs: a small turning ring, as on the frame's Next */
 .summary-button.busy {
   position: relative;
-  padding-right: calc(var(--eh-spacing-larger) + 1.25rem);
+  padding-right: calc(var(--wf-spacing-larger) + 1.25rem);
   cursor: progress;
 }
 .summary-button.busy::after {
   content: "";
   position: absolute;
-  right: var(--eh-spacing-regular);
+  right: var(--wf-spacing-regular);
   top: 50%;
   width: 0.875rem;
   height: 0.875rem;

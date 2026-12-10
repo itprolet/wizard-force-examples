@@ -45,7 +45,7 @@ A `Wizard_Setup__mdt` record has three fields:
 - `Plan__c`: the steps, as JSON: each step has a title (its key) and a page name (its value). A step can be shown only under a condition (`"if (...)"`), and can pass parameters to its page.
 - `Rules__c`: per page, what is required, hidden, read-only, which patterns and validators apply, and page-level errors; also under conditions.
 
-Conditions read the answers (`city = 'Sofia'`, `Contact.kind = 'company'` for another page), the context (`$ctx.status`) and the constants the setup names (`$con.MAX_DAYS`, from `Wizard_Contstant__mdt`). The browser and the server read them the same way.
+Conditions read the answers (`city = 'Sofia'`, `Contact.kind = 'company'` for another page), the context (`$ctx.status`) and the constants the setup names (`$con.MAX_DAYS`, from `Wizard_Constant__mdt`). The browser and the server read them the same way.
 
 A page name in the plan must be a key of the page registry; otherwise the wizard cannot show that page.
 

@@ -58,9 +58,9 @@ One record per wizard type. Its `DeveloperName` is the type.
 
 The plan is checked when a wizard opens: a step without a page, a condition with a single value instead of an object, the same step twice in branches that can show together, or JSON that is not an object stop the wizard with `Invalid Wizard_Setup__mdt.Plan__c: ...`, listing every problem.
 
-## Constants: `prolet__Wizard_Contstant__mdt`
+## Constants: `prolet__Wizard_Constant__mdt`
 
-A value per `DeveloperName` in `prolet__Value__c`, read as `$con.Name` in the plan and the rules (`"pattern": "$con.regex_cyrillic"`). Only the constants a wizard's plan or rules name reach the browser. Your Apex reads them with a query: `[SELECT prolet__Value__c FROM prolet__Wizard_Contstant__mdt WHERE DeveloperName = 'Name']`. Not with `getInstance('Name')`: `prolet__Value__c` is a long text, and `getInstance` / `getAll` cut it at 255 characters, so a long pattern would differ from what the rules get.
+A value per `DeveloperName` in `prolet__Value__c`, read as `$con.Name` in the plan and the rules (`"pattern": "$con.regex_cyrillic"`). Only the constants a wizard's plan or rules name reach the browser. Your Apex reads them with a query: `[SELECT prolet__Value__c FROM prolet__Wizard_Constant__mdt WHERE DeveloperName = 'Name']`. Not with `getInstance('Name')`: `prolet__Value__c` is a long text, and `getInstance` / `getAll` cut it at 255 characters, so a long pattern would differ from what the rules get.
 
 ## The DTOs
 

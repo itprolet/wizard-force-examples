@@ -8,6 +8,7 @@
           label={step.label}
           value={step.number}
           active={activeNumber}
+          clickable={step.clickable}
           data-page={step.page}
           onclick={handleStepClick}
         ></prolet-page-progress-item>
@@ -15,18 +16,18 @@
     </nav>
     <!-- the step: it comes in softly, and the keyboard starts here (Tab goes to the first field) -->
     <div class="step-content" tabindex="-1">
-      <h2 class="eh-header eh-divider">{currentTitle}</h2>
+      <h2 class="wf-header wf-divider">{currentTitle}</h2>
       <slot></slot>
     </div>
     <template lwc:if={showButtons}>
       <div
-        class="eh-wizard-buttons slds-grid slds-grid_align-spread slds-m-top_large"
+        class="wf-wizard-buttons slds-grid slds-grid_align-spread slds-m-top_large"
       >
         <!-- the empty span keeps Next on the right when there is no Back -->
         <button
           lwc:if={hasPrev}
           type="button"
-          class="slds-button eh-button frame-button back"
+          class="slds-button wf-button frame-button back"
           onclick={handleBack}
         >
           {backLabel}

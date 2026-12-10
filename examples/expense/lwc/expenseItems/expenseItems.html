@@ -1,5 +1,5 @@
 <template>
-  <article class="eh-page">
+  <article class="wf-page">
     <template lwc:if={isEmpty}>
       <section>
         <prolet-elem-alert type="info">{_l.Expense_msg_noExpenses}</prolet-elem-alert>
@@ -21,7 +21,7 @@
 
     <template lwc:if={showForm}>
       <section class="slds-m-top_medium">
-        <h2 class="eh-header eh-divider">{formTitle}</h2>
+        <h2 class="wf-header wf-divider">{formTitle}</h2>
         <!-- names use dot notation: the base changeHandler writes them into data.edit.* -->
         <div class="slds-grid slds-gutters_x-small slds-wrap">
           <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">

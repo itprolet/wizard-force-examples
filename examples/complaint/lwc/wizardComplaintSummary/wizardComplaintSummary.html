@@ -1,8 +1,8 @@
 <template>
-  <article class="eh-page">
+  <article class="wf-page">
     <!-- Section: Complaint data -->
     <section>
-      <h2 class="eh-header eh-divider">
+      <h2 class="wf-header wf-divider">
         {_l.Wizard_lbl_complaint_section_complaint}
       </h2>
       <div class="slds-grid slds-gutters_x-small slds-wrap">
@@ -62,7 +62,7 @@
     <!-- Section: Billing documents (only for billing category) -->
     <template lwc:if={hasBillingData}>
       <section>
-        <h2 class="eh-header eh-divider">
+        <h2 class="wf-header wf-divider">
           {_l.Wizard_lbl_complaint_section_billing}
         </h2>
         <div class="slds-grid slds-gutters_x-small slds-wrap">
@@ -88,7 +88,7 @@
 
     <!-- Section: Contact details -->
     <section>
-      <h2 class="eh-header eh-divider">
+      <h2 class="wf-header wf-divider">
         {_l.Wizard_lbl_complaint_section_contact}
       </h2>
       <div class="slds-grid slds-gutters_x-small slds-wrap">
@@ -166,7 +166,7 @@
     <template lwc:if={showOwnButtons}>
       <!-- Buttons — navigationByChild: this page manages its own navigation -->
       <div
-        class="eh-wizard-buttons slds-grid slds-grid_align-spread slds-m-top_large"
+        class="wf-wizard-buttons slds-grid slds-grid_align-spread slds-m-top_large"
       >
         <prolet-input-button onclicked={handleBack} disabled={isSubmitting}
           >{_l.Wizard_act_back}</prolet-input-button
