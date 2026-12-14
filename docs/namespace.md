@@ -37,7 +37,7 @@ The Wizard Framework is a managed package with the namespace `prolet`. In your o
 - **Page names in the plan and the rules** (`"Contact": "ShowcaseContact"`): the registry hands the wizard your constructors, not names to look up.
 - **Your labels in the rules** (`"message": "My_err_label"`): the wizard translates them from your registry.
 - **The rules language**: `$ctx`, `$con`, `required`, `hidden`, ... are written as they are.
-- **The JSON in `Model__c`, `Context__c`, `Path__c`**: its keys are your page and field names.
+- **The JSON in `prolet__Model__c`, `prolet__Context__c`, `prolet__Path__c`**: its keys are your page and field names.
 
 ## A Query in a Lookup Setting
 

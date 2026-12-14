@@ -25,8 +25,8 @@ The field is read-only in the package's permission set and layout. It changes on
 
 - Every write of what the user fills in (answers, page, path) is refused with the label `Wizard_err_locked`.
 - Moving through a locked wizard only shows: nothing is written, no rules are checked, and the pages are those of its saved path (back, forward, or any step of the path).
-- A trigger keeps a locked wizard as it is also against writes outside the package (your Apex, inline edit, a flow, Data Loader): `Model__c`, `Path__c` and `Wizard_Type__c` do not change while it stays locked.
-- The context (`Context__c`) belongs to your process: your Apex can still write it with `prolet.WizardApi.updateContext`, and the wizard stays locked.
+- A trigger keeps a locked wizard as it is also against writes outside the package (your Apex, inline edit, a flow, Data Loader): `prolet__Model__c`, `prolet__Path__c` and `prolet__Wizard_Type__c` do not change while it stays locked.
+- The context (`prolet__Context__c`) belongs to your process: your Apex can still write it with `prolet.WizardApi.updateContext`, and the wizard stays locked.
 
 **In the browser**:
 

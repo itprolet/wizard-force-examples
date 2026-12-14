@@ -26,24 +26,24 @@ This page explains the runtime model of the Wizard Framework for developers who 
 
 Each wizard a user fills in is one record:
 
-| Field            | What it holds                                                                                       |
-| ---------------- | --------------------------------------------------------------------------------------------------- |
-| `Wizard_Type__c` | The type: the `DeveloperName` of a `Wizard_Setup__mdt` record. A type without one is refused.       |
-| `Model__c`       | The answers, as JSON: one object per page (`{ "Trip": { "city": "Sofia" } }`).                      |
-| `Context__c`     | The context of the process, as JSON (`$ctx` in the rules). Written by your Apex, never by the user. |
-| `State__c`       | `ACTIVE` (the user fills it in) or `LOCKED` (read-only). Anything but `ACTIVE` counts as locked.    |
-| `Path__c`        | The pages the user went through, in order.                                                          |
-| `PathVersion__c` | The version of the wizard: one more on every real change of the fields above.                       |
+| Field                    | What it holds                                                                                         |
+| ------------------------ | ----------------------------------------------------------------------------------------------------- |
+| `prolet__Wizard_Type__c` | The type: the `DeveloperName` of a `prolet__Wizard_Setup__mdt` record. A type without one is refused. |
+| `prolet__Model__c`       | The answers, as JSON: one object per page (`{ "Trip": { "city": "Sofia" } }`).                        |
+| `prolet__Context__c`     | The context of the process, as JSON (`$ctx` in the rules). Written by your Apex, never by the user.   |
+| `prolet__State__c`       | `ACTIVE` (the user fills it in) or `LOCKED` (read-only). Anything but `ACTIVE` counts as locked.      |
+| `prolet__Path__c`        | The pages the user went through, in order.                                                            |
+| `prolet__PathVersion__c` | The version of the wizard: one more on every real change of the fields above.                         |
 
 A new wizard first shows its first page without a record: the record is created on the first **Next**. Details: [Data Model](data-model.md).
 
 ## The Wizard Type: Plan and Rules
 
-A `Wizard_Setup__mdt` record has three fields:
+A `prolet__Wizard_Setup__mdt` record has three fields:
 
-- `Title__c`: the title of the wizard (a label name or a text).
-- `Plan__c`: the steps, as JSON: each step has a title (its key) and a page name (its value). A step can be shown only under a condition (`"if (...)"`), and can pass parameters to its page.
-- `Rules__c`: per page, what is required, hidden, read-only, which patterns and validators apply, and page-level errors; also under conditions.
+- `prolet__Title__c`: the title of the wizard (a label name or a text).
+- `prolet__Plan__c`: the steps, as JSON: each step has a title (its key) and a page name (its value). A step can be shown only under a condition (`"if (...)"`), and can pass parameters to its page.
+- `prolet__Rules__c`: per page, what is required, hidden, read-only, which patterns and validators apply, and page-level errors; also under conditions.
 
 Conditions read the answers (`city = 'Sofia'`, `Contact.kind = 'company'` for another page), the context (`$ctx.status`) and the constants the setup names (`$con.MAX_DAYS`, from `Wizard_Contstant__mdt`). The browser and the server read them the same way.
 

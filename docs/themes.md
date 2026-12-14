@@ -33,6 +33,10 @@ The look of a wizard is set on `<prolet-wizard>` with three attributes.
 
 A registry can let App Builder and Experience Builder change them: it declares them as its own `@api` properties, lists them as `<property>` in its `js-meta.xml`, for `lightning__AppPage` (type `String`) and for `lightningCommunity__Default` (type `Color`), and passes them to `<prolet-wizard>` as they are (`primary-color={primaryColor}`). On an App page a color is free text, and the wizard writes it into an inline style, so **the wizard checks it**: anything that is not a plain CSS color ("8dc8ff", "sky", a `;`, an open bracket or comment, `var(...)`, `initial`) is left out, the default color stays, and the browser console names the value once. The [feedback registry](https://github.com/itprolet/wizard-force-examples/tree/main/examples/feedback/lwc/feedbackWizardRegistry) does this. For a check of your own, the same function is `cssColor` of `prolet/wizardUtils`: `cssColor(value)` gives the color, or `null`.
 
+## The Font
+
+The package's font is **Acari Sans** (1.116), with Light (300), Regular, Bold and their italics; it comes with the package and needs nothing on your side. Until it has loaded the text shows in the browser's sans-serif (`font-display: swap`). The variable `--wf-font-family` names it; set it in your own styles to use another font for the wizard.
+
 ## Your Own Styles
 
 Your pages import the package's styles and add their own:

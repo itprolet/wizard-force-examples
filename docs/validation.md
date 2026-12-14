@@ -15,7 +15,7 @@ Checks are written once, in the rules (`prolet__Rules__c`), and run in the brows
 
 ## The Rules of a Page
 
-`Rules__c` is a JSON object keyed by page name:
+`prolet__Rules__c` is a JSON object keyed by page name:
 
 ```json
 {
