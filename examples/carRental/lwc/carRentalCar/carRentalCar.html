@@ -21,6 +21,7 @@
                 value={data.pickupCity}
                 required={required.pickupCity}
                 error={errors.pickupCity}
+                read-only={_readOnly.pickupCity}
                 page={page}
                 onchange={changeHandler}
               ></c-car-rental-tiles>
@@ -33,6 +34,7 @@
                 value={data.carClass}
                 required={required.carClass}
                 error={errors.carClass}
+                read-only={_readOnly.carClass}
                 page={page}
                 onchange={changeHandler}
               ></c-car-rental-tiles>
@@ -45,6 +47,7 @@
                 value={data.pickupDate}
                 required={required.pickupDate}
                 error={errors.pickupDate}
+                read-only={_readOnly.pickupDate}
                 onchange={changeHandler}
               ></prolet-input-text>
             </div>
@@ -56,6 +59,7 @@
                 value={data.days}
                 required={required.days}
                 error={errors.days}
+                read-only={_readOnly.days}
                 onchange={changeHandler}
               ></prolet-input-text>
             </div>
@@ -71,6 +75,7 @@
                   value={data.luxuryNotes}
                   required={required.luxuryNotes}
                   error={errors.luxuryNotes}
+                  read-only={_readOnly.luxuryNotes}
                   onchange={changeHandler}
                   multiline
                 ></prolet-input-text>
@@ -86,6 +91,7 @@
                 selected-name={data.bookedThroughName}
                 required={required.bookedThrough}
                 error={errors.bookedThrough}
+                read-only={_readOnly.bookedThrough}
                 onsmartlookupselected={bookedThroughSelected}
               ></prolet-input-suggester>
             </div>
@@ -99,6 +105,7 @@
                 selected-name={data.carModelName}
                 required={required.carModel}
                 error={errors.carModel}
+                read-only={_readOnly.carModel}
                 onsmartlookupselected={carModelSelected}
               ></prolet-input-suggester>
             </div>
@@ -113,6 +120,7 @@
                   checked={data.fullInsurance}
                   required={required.fullInsurance}
                   error={errors.fullInsurance}
+                  read-only={_readOnly.fullInsurance}
                   onchange={changeHandler}
                 ></prolet-input-checkbox>
               </div>

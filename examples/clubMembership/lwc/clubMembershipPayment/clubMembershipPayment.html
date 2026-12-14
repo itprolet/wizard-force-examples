@@ -21,6 +21,7 @@
                 value={data.method}
                 required={required.method}
                 error={errors.method}
+                read-only={_readOnly.method}
                 onchange={changeHandler}
               ></prolet-input-combobox>
             </div>
@@ -36,6 +37,7 @@
                   value={data.iban}
                   required={required.iban}
                   error={errors.iban}
+                  read-only={_readOnly.iban}
                   onchange={changeHandler}
                 ></prolet-input-text>
               </div>
@@ -49,6 +51,7 @@
                 checked={data.acceptRules}
                 required={required.acceptRules}
                 error={errors.acceptRules}
+                read-only={_readOnly.acceptRules}
                 onchange={changeHandler}
               ></prolet-input-checkbox>
             </div>

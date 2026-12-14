@@ -9,6 +9,7 @@
           value={data.visitType}
           required={required.visitType}
           error={errors.visitType}
+          read-only={_readOnly.visitType}
           onchange={changeHandler}
         ></prolet-input-combobox>
         <prolet-input-text
@@ -18,6 +19,7 @@
           value={data.visitDate}
           required={required.visitDate}
           error={errors.visitDate}
+          read-only={_readOnly.visitDate}
           onchange={changeHandler}
         ></prolet-input-text>
         <prolet-input-text
@@ -27,6 +29,7 @@
           value={data.devices}
           required={required.devices}
           error={errors.devices}
+          read-only={_readOnly.devices}
           onchange={changeHandler}
         ></prolet-input-text>
         <!-- WIZARD-MAKER: shown only if (devices > 3). The condition is in Rules__c. -->
@@ -38,6 +41,7 @@
             value={data.devicesNote}
             required={required.devicesNote}
             error={errors.devicesNote}
+            read-only={_readOnly.devicesNote}
             onchange={changeHandler}
             multiline
           ></prolet-input-text>
@@ -47,6 +51,7 @@
           name="urgent"
           checked={data.urgent}
           error={errors.urgent}
+          read-only={_readOnly.urgent}
           onchange={changeHandler}
         ></prolet-input-checkbox>
         <!-- WIZARD-MAKER: shown only if (urgent). The condition is in Rules__c. -->
@@ -58,6 +63,7 @@
             value={data.urgentReason}
             required={required.urgentReason}
             error={errors.urgentReason}
+            read-only={_readOnly.urgentReason}
             onchange={changeHandler}
           ></prolet-input-text>
         </template>

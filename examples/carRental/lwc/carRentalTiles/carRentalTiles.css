@@ -104,3 +104,15 @@
     transition: none;
   }
 }
+
+/* a locked wizard: the tiles are only looked at, so nothing reacts under the mouse */
+.wf-readonly .tile {
+  cursor: default;
+}
+.wf-readonly .tile:hover {
+  transform: none;
+}
+.wf-readonly .tile:not(.selected):hover {
+  border-color: var(--color-border-light);
+  box-shadow: none;
+}

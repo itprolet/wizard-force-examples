@@ -10,6 +10,10 @@ export default class VacationDetails extends LightningElement {
   @api currentId;
   @api patterns;
   @api readOnly;
+  /** Read-only fields: every field of a locked wizard (only looked at) */
+  get _readOnly() {
+    return this.readOnly || {};
+  }
   @api visible;
   @api hints;
 

@@ -9,6 +9,7 @@
           value={data.doctorNoteNumber}
           required={required.doctorNoteNumber}
           error={errors.doctorNoteNumber}
+          read-only={_readOnly.doctorNoteNumber}
           onchange={changeHandler}
         ></prolet-input-text>
         <prolet-input-text
@@ -18,6 +19,7 @@
           value={data.doctorName}
           required={required.doctorName}
           error={errors.doctorName}
+          read-only={_readOnly.doctorName}
           onchange={changeHandler}
         ></prolet-input-text>
       </div>

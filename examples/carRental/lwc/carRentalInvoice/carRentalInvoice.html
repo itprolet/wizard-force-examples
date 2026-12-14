@@ -21,6 +21,7 @@
                 value={data.vatNumber}
                 required={required.vatNumber}
                 error={errors.vatNumber}
+                read-only={_readOnly.vatNumber}
                 onchange={changeHandler}
               ></prolet-input-text>
             </div>
@@ -36,6 +37,7 @@
                 selected-name={data.billingContactName}
                 required={required.billingContact}
                 error={errors.billingContact}
+                read-only={_readOnly.billingContact}
                 onsmartlookupselected={billingContactSelected}
               ></prolet-input-suggester>
             </div>
@@ -49,6 +51,7 @@
                 selected-name={data.bigCompanyName}
                 required={required.bigCompany}
                 error={errors.bigCompany}
+                read-only={_readOnly.bigCompany}
                 onsmartlookupselected={bigCompanySelected}
               ></prolet-input-suggester>
             </div>
@@ -62,6 +65,7 @@
                 selected-name={data.openDealName}
                 required={required.openDeal}
                 error={errors.openDeal}
+                read-only={_readOnly.openDeal}
                 onsmartlookupselected={openDealSelected}
               ></prolet-input-suggester>
             </div>

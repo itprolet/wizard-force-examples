@@ -25,6 +25,7 @@
                   value={data.fullName}
                   required={required.fullName}
                   error={errors.fullName}
+                  read-only={_readOnly.fullName}
                   onchange={changeHandler}
                 ></prolet-input-text>
               </div>
@@ -36,6 +37,7 @@
                   value={data.email}
                   required={required.email}
                   error={errors.email}
+                  read-only={_readOnly.email}
                   onchange={changeHandler}
                 ></prolet-input-text>
               </div>
@@ -47,6 +49,7 @@
                   value={data.licenceNumber}
                   required={required.licenceNumber}
                   error={errors.licenceNumber}
+                  read-only={_readOnly.licenceNumber}
                   onchange={changeHandler}
                 ></prolet-input-text>
               </div>
@@ -65,6 +68,7 @@
                   value={data.licenceDate}
                   required={required.licenceDate}
                   error={errors.licenceDate}
+                  read-only={_readOnly.licenceDate}
                   onchange={changeHandler}
                 ></prolet-input-text>
               </div>
@@ -76,6 +80,7 @@
                   value={data.age}
                   required={required.age}
                   error={errors.age}
+                  read-only={_readOnly.age}
                   onchange={changeHandler}
                 ></prolet-input-text>
               </div>
@@ -88,6 +93,7 @@
                   checked={data.experienced}
                   required={required.experienced}
                   error={errors.experienced}
+                  read-only={_readOnly.experienced}
                   onchange={changeHandler}
                 ></prolet-input-checkbox>
               </div>
