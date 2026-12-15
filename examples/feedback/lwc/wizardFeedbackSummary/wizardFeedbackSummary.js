@@ -12,70 +12,6 @@ export default class WizardFeedbackSummary extends WizardPageBase {
   /** Expose imported labels to the template */
   labels = L;
 
-  tableColumns = [
-    { fieldName: "name", label: "Клиент", sortable: true },
-    {
-      fieldName: "amount",
-      label: "Сума (лв.)",
-      type: "number",
-      align: "right",
-      sortable: true
-    },
-    { fieldName: "date", label: "Дата", type: "date" },
-    { fieldName: "active", label: "Активен", type: "boolean" },
-    {
-      fieldName: "status",
-      label: "Статус",
-      type: "chip",
-      typeData: {
-        chipItems: [
-          { value: "нов", color: "var(--color-primary-default)" },
-          { value: "активен", color: "var(--color-success)" },
-          { value: "затворен", color: "var(--color-bgr-dark)" },
-          { value: "грешка", color: "var(--color-error)" }
-        ]
-      }
-    }
-  ];
-
-  tableData = [
-    {
-      name: "Иван Иванов",
-      amount: 1250,
-      date: "2024-03-15",
-      active: true,
-      status: "активен"
-    },
-    {
-      name: "Мария Петрова",
-      amount: 890,
-      date: "2024-03-10",
-      active: false,
-      status: "затворен"
-    },
-    {
-      name: "Георги Димитров",
-      amount: 3400,
-      date: "2024-04-01",
-      active: true,
-      status: "нов"
-    },
-    {
-      name: "Петя Стоянова",
-      amount: 120,
-      date: "2024-02-28",
-      active: true,
-      status: "грешка"
-    },
-    {
-      name: "Христо Николов",
-      amount: 2100,
-      date: "2024-03-22",
-      active: false,
-      status: "активен"
-    }
-  ];
-
   /** The GDPR tick: the submit's own, not an answer of the page (it is never sent as one) */
   feedbackAgreeGdpr = false;
 
@@ -84,6 +20,10 @@ export default class WizardFeedbackSummary extends WizardPageBase {
 
   /** The GDPR tick changed: kept here, it goes with the submit */
   handleAgree(event) {
+    // a submitted wizard is only looked at: the box keeps what was sent
+    if (this.isLockedWizard) {
+      return;
+    }
     this.feedbackAgreeGdpr =
       (event.detail?.checked ?? event.target?.checked) === true;
   }
@@ -112,7 +52,12 @@ export default class WizardFeedbackSummary extends WizardPageBase {
 
   /** A locked wizard was submitted already: Submit is not offered again, and Back is the wizard's */
   get showOwnButtons() {
-    return !isLockedState(this.state);
+    return !this.isLockedWizard;
+  }
+
+  /** Submitted and only looked at: the GDPR box can not be changed any more */
+  get isLockedWizard() {
+    return isLockedState(this.state);
   }
 
   /**
