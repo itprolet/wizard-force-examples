@@ -55,11 +55,11 @@ When your Apex writes a wizard itself during a page's action, wrap the writes so
 ## Reading Wizards: `prolet.WizardSelector`
 
 ```apex
-prolet.IWizardSelector selector = prolet.WizardSelector.newInstance();
+prolet.WizardSelector selector = prolet.WizardSelector.newInstance();
 List<prolet__Wizard__c> wizards = selector.selectByIds(wizardId);
 ```
 
-`prolet.IWizardSelector` has `selectByIds(Id)`, `selectByIds(Set<Id>)`, `selectById(Id)`, `selectByIdForUpdate(Id)`, `selectByType(Set<String>)`, `selectByUserIdAndStateAndType(Id, String, String)`, `selectTypeById(Id)` and `selectStateById(Id)`. It runs with the sharing of the class that calls it. `new WizardSelector()` is not available outside the package; use `newInstance()`.
+`prolet.WizardSelector` has `selectByIds(Id)`, `selectByIds(Set<Id>)`, `selectById(Id)`, `selectByIdForUpdate(Id)`, `selectByType(Set<String>)`, `selectTypeById(Id)` and `selectStateById(Id)`. It runs with the sharing of the class that calls it. `new WizardSelector()` is not available outside the package; use `newInstance()`.
 
 ## Validators: `prolet.IValidator` and `prolet.IPageValidator`
 
@@ -98,4 +98,4 @@ A `prolet__Smart_Lookup_Setting__mdt` record can name your class (`prolet__ApexC
 
 ## Not Part of the Contract
 
-`WizardController`, `WizardService`, `WizardUtils` and `SmartLookupCtrl` are `public`: your org cannot call them. So are the `Wf*` classes (selector, domain, unit of work, query builder), the data classes the browser gets (`WizardData`, `WizardNavigationData`, `WizardPathData`, `WizardStatusData`, `WizardNavigationMode`) and `ValidatePattern`: what this page lists is all of the global API.
+`WizardController`, `WizardService`, `WizardUtils` and `SmartLookupCtrl` are `public`: your org cannot call them. So are the `Wf*` classes (selector, domain, unit of work, query builder), the data classes the browser gets (`WizardData`, `WizardNavigationData`, `WizardPathData`, `WizardNavigationMode`), the interface `IWizardSelector` and `ValidatePattern`: what this page lists is all of the global API.

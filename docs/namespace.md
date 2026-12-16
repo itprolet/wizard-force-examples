@@ -55,11 +55,11 @@ A lookup setting (`prolet__ApexClass__c`) or a validator in the rules names your
 
 Only `global` Apex of the package is visible in your org. `prolet.WizardController`, `WizardService`, `WizardUtils` and `SmartLookupCtrl` are `public`: your code cannot call them. So are the `Wf*` classes (selector, domain, unit of work, query builder). Their uses have a global way:
 
-| Instead of                                       | Use                                                                |
-| ------------------------------------------------ | ------------------------------------------------------------------ |
-| `new WizardSelector()`                           | `prolet.WizardSelector.newInstance()` (a `prolet.IWizardSelector`) |
-| `SmartLookupCtrl.likePattern(text)`              | `prolet.WizardApi.likePattern(text)`                               |
-| `WizardUtils.parsePageRules(page, rules, model)` | `prolet.WizardApi.parsePageRules(page, rules, model)`              |
+| Instead of                                       | Use                                                               |
+| ------------------------------------------------ | ----------------------------------------------------------------- |
+| `new WizardSelector()`                           | `prolet.WizardSelector.newInstance()` (a `prolet.WizardSelector`) |
+| `SmartLookupCtrl.likePattern(text)`              | `prolet.WizardApi.likePattern(text)`                              |
+| `WizardUtils.parsePageRules(page, rules, model)` | `prolet.WizardApi.parsePageRules(page, rules, model)`             |
 
 ## JSON of the Package's Classes
 

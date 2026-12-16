@@ -67,7 +67,7 @@ Instead of the attributes, a registry can register globally before the wizard lo
 - `action` with `{ action: "uiLock", status: "in_progress" | "done" }` (in pairs) while the page waits for its server call; `{ action: "complete" }` when the page is done.
 - `toast` with `{ title, message, variant, duration }`.
 
-The wizard sends `wizardcomplete` to its parent after `complete`, and `wizardchange` on every change in single-page mode.
+The wizard sends `wizardcomplete` to its parent after `complete`, with what the page sent and the wizard's `wizardId`, `wizardType` and `model` (these three win over the page's), and `wizardchange` on every change in single-page mode. Both carry copies: a parent that changes them does not change the wizard.
 
 ## `prolet/wizardPageBase`
 
@@ -105,7 +105,7 @@ Rules: do not declare the wizard's properties again (`@api model`, `@api errors`
 
 ## Helpers in `prolet/wizardUtils`
 
-`isLockedState(state)`, `lockWizardUi(page, locked)`, `showToast(page, title, message, variant)`, `registerPage`, `registerValidator`, `registerPageValidator`, `registerLabels`, `getLabelsMap`.
+`isLockedState(state)`, `lockWizardUi(page, locked)`, `showToast(page, title, message, variant)`, `errorMessage(error)` (the text of an Apex error), `clearStoredWizardId(type)` (the tab forgets its wizard of that type: the next load starts a new one), `cssColor(value)` (a plain CSS color, or `null`), `registerPage`, `registerValidator`, `registerPageValidator`, `registerLabels`, `getLabelsMap`, and `L` (the package's labels by name, `L.Wizard_act_next`). These are all of its names; any other is inside the package and not part of its API.
 
 ## Examples
 
