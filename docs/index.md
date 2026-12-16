@@ -121,13 +121,14 @@ Only `global` Apex of the package can be used from your org. That is:
 - `prolet.WizardException` and its code `PATH_VERSION_CONFLICT`;
 - `prolet.IValidator` and `prolet.IPageValidator`, for server-side validators;
 - `prolet.WizardSelector.newInstance()` (`prolet.IWizardSelector`) to read wizards;
-- the DTOs: `WizardPageData`, `WizardPageRules`, `WizardData`, `WizardNavigationData`, `WizardPathData`, `WizardStatusData`.
+- the DTOs: `WizardPageData` and `WizardPageRules` (with `WizardPageRules.ValidatorEntry`).
 
 The package's internal classes (`WizardController`, `WizardService`, `WizardUtils`, `SmartLookupCtrl`, the `Wf*` selector / domain / unit-of-work classes) are not part of the contract. See [Apex Extension Points](apex-extension-points.md).
 
 ## First Installation Checklist
 
 - Install the `Wizard Framework` package (see [Getting Started](getting-started.md)).
+- Check that Lightning Web Security is on (Setup › Session Settings): with Lightning Locker no wizard loads in Lightning Experience.
 - Assign `prolet__Wizard_Framework_User` to everyone who fills in wizards.
 - Assign `prolet__Wizard_Framework_Back_Office` to people who read other users' wizards.
 - Create a `prolet__Wizard_Setup__mdt` record for your wizard type.

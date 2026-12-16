@@ -35,7 +35,7 @@ A registry can let App Builder and Experience Builder change them: it declares t
 
 ## The Font
 
-The package's font is **Acari Sans** (1.116), with Light (300), Regular, Bold and their italics; it comes with the package and needs nothing on your side. Until it has loaded the text shows in the browser's sans-serif (`font-display: swap`). The variable `--wf-font-family` names it; set it in your own styles to use another font for the wizard.
+The package's font is **Acari Sans** (1.116): Light (300), Regular (400) and Italic, Medium (500), SemiBold (600), Bold (700) and Bold Italic. It comes with the package and needs nothing on your side; the browser loads only the files a page uses. Until it has loaded the text shows in the browser's sans-serif (`font-display: swap`). The variable `--wf-font-family` names it. Each of the package's components sets it on its own `:host`, so a value set around the wizard does not reach it: the wizard's font cannot be changed from outside. Your own pages can set it in their own `:host`, after the import, for their own text.
 
 ## Your Own Styles
 

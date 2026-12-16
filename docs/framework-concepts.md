@@ -45,7 +45,7 @@ A `prolet__Wizard_Setup__mdt` record has three fields:
 - `prolet__Plan__c`: the steps, as JSON: each step has a title (its key) and a page name (its value). A step can be shown only under a condition (`"if (...)"`), and can pass parameters to its page.
 - `prolet__Rules__c`: per page, what is required, hidden, read-only, which patterns and validators apply, and page-level errors; also under conditions.
 
-Conditions read the answers (`city = 'Sofia'`, `Contact.kind = 'company'` for another page), the context (`$ctx.status`) and the constants the setup names (`$con.MAX_DAYS`, from `Wizard_Contstant__mdt`). The browser and the server read them the same way.
+Conditions read the answers (`city = 'Sofia'`, `Contact.kind = 'company'` for another page), the context (`$ctx.status`) and the constants the setup names (`$con.MAX_DAYS`, from `prolet__Wizard_Constant__mdt`). The browser and the server read them the same way.
 
 A page name in the plan must be a key of the page registry; otherwise the wizard cannot show that page.
 
@@ -71,7 +71,7 @@ The wizard does the moving and the checks; the page renders and reacts to its ow
 - **Previous** goes back without checks.
 - **A step of the progress bar** goes back to an earlier page of the path. Later pages are reached one at a time, with **Next**. (In a locked wizard every page of its path can be opened, forward too.)
 
-`prolet.WizardNavigationMode` is the direction of a move: `FORWARD`, `BACKWARD` or `JUMP` (to a step). It is not a policy.
+A move goes `FORWARD`, `BACKWARD` or `JUMP` (to a step). These are directions inside the package, not a policy, and not part of its API.
 
 Each move sends the version of the wizard the tab has. If another tab, another browser or your own Apex changed the wizard in between, the server refuses the move, saves nothing, and the wizard shows the latest saved state with a warning (code `WIZARD_PATH_VERSION_CONFLICT`).
 

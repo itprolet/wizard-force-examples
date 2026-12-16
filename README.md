@@ -15,14 +15,14 @@ The documentation is published with GitHub Pages from the `docs/` folder.
 
 ## Examples
 
-Each example is a package directory of its own and deploys on its own, into an org with the package installed. Take them in this order:
+Each example is a package directory of its own and deploys on its own, into an org with the package installed. One exception for the tests: the tests of expense create a `CarRental` wizard, so with `RunLocalTests` deploy carRental before expense. Take them in this order:
 
 | #   | Example                                   | What it shows                                                                                                                                                    |
 | --- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1   | [vacation](examples/vacation)             | The smallest wizard: three pages, required fields only, no Apex; the answers live in `prolet__Wizard__c`                                                         |
 | 2   | [embedded](examples/embedded)             | A single form inside your own component: the plan, rules and answers come from the parent, nothing is stored (`wizardchange` / `wizardcomplete`)                 |
 | 3   | [feedback](examples/feedback)             | A full flow: its own object, a `with sharing` controller, `WizardApi.assertCompleted` / `lock`, pages on `wizardPageBase`, permission set `Feedback_Wizard_User` |
-| 4   | [serviceVisit](examples/serviceVisit)     | A conditional page and two lookups from metadata (`Smart_Lookup_Setting`)                                                                                        |
+| 4   | [serviceVisit](examples/serviceVisit)     | A conditional page and two lookups from metadata (`prolet__Smart_Lookup_Setting__mdt`)                                                                           |
 | 5   | [complaint](examples/complaint)           | Labels, patterns, hints, page errors, a new wizard after a locked one                                                                                            |
 | 6   | [clubMembership](examples/clubMembership) | A lookup written in Apex, `ticked` boxes, `hidden` fields, page validators, translations, its own frame                                                          |
 | 7   | [showcase](examples/showcase)             | Text, combobox, checkbox, button, tabset, datatable and alert in one wizard                                                                                      |

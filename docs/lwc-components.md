@@ -127,11 +127,11 @@ columns = [
 ];
 ```
 
-The cell loads `c/myCell` with a dynamic `import()`, which needs Lightning Web Security (the checkbox in Setup › Session Settings). Checked with 0.2.0.4, and with Locker on 0.2.0.5:
+The cell loads `c/myCell` with a dynamic `import()`, which needs Lightning Web Security (the checkbox in Setup › Session Settings). Checked on the betas of 0.2.0, with Lightning Web Security and with Locker:
 
 - **Lightning Experience** (an App page): the cell loads, and its `change` reaches the page as `cellchange`.
 - **An LWR site**: the site publishes only the components its pages use, and one that only a cell names is not among them. The cell stays empty, and the console says `LWR3008: Error loading ... c%2FmyCell`. Put the cell component on a page of the site once, so that it is published: in its `js-meta.xml` give it the target `lightningCommunity__Page`, drop it on a page (a hidden spot or a page nobody visits is fine) and publish the site. Then the cell loads, also with `cellchange`.
-- **Lightning Locker** (0.2.0.5): Lightning Experience does not compile the table at all ("LWC1503: Dynamic imports are not allowed"), with or without a `component` column, nor the wizard itself, so the package requires Lightning Web Security. An LWR site still showed the table.
+- **Lightning Locker**: Lightning Experience does not compile the table at all ("LWC1503: Dynamic imports are not allowed"), with or without a `component` column, nor the wizard itself, so the package requires Lightning Web Security. An LWR site still showed the table.
 
 Links open only for `http:`, `https:`, `mailto:`, `tel:` and paths of the site; anything else is shown as text. Events: `sort` (`{ sortBy, direction }`), `page` (`{ rowOffset, pageSize, total }`).
 

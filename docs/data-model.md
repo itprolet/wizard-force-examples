@@ -66,14 +66,13 @@ A value per `DeveloperName` in `prolet__Value__c`, read as `$con.Name` in the pl
 
 Your Apex meets these global classes:
 
-| Class                                              | What it is                                                                                                                                                                                          |
-| -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `prolet.WizardPageData`                            | A step: `title`, `page`, `initParams` (texts) and `paramsJson` (the step's parameters with their types).                                                                                            |
-| `prolet.WizardPageRules`                           | The rules of a page, read-only from outside the package: `required`, `hidden`, `readOnly`, `ticked`, `patterns`, `validators`, `pageValidators`, `pageErrors`, `navigationByChild`, `hideProgress`. |
-| `prolet.WizardPageRules.ValidatorEntry`            | One validator in the rules: `validator`, `message`, `properties` (its other settings).                                                                                                              |
-| `prolet.WizardData`, `prolet.WizardNavigationData` | What the wizard reads and what a move returns: the wizard, its pages, rules, version (`pathVersion`), `savedFields`, `noAdvance`.                                                                   |
-| `prolet.WizardVersionChange`                       | `fromVersion` and `pathVersion` of a write; `startChange` / `finish`.                                                                                                                               |
-| `prolet.WizardStates`                              | `ACTIVE`, `LOCKED`, `isLocked(state)`.                                                                                                                                                              |
+| Class                                   | What it is                                                                                                                                                                                          |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `prolet.WizardPageData`                 | A step: `title`, `page`, `initParams` (texts) and `paramsJson` (the step's parameters with their types).                                                                                            |
+| `prolet.WizardPageRules`                | The rules of a page, read-only from outside the package: `required`, `hidden`, `readOnly`, `ticked`, `patterns`, `validators`, `pageValidators`, `pageErrors`, `navigationByChild`, `hideProgress`. |
+| `prolet.WizardPageRules.ValidatorEntry` | One validator in the rules: `validator`, `message`, `properties` (its other settings).                                                                                                              |
+| `prolet.WizardVersionChange`            | `fromVersion` and `pathVersion` of a write; `startChange` / `finish`.                                                                                                                               |
+| `prolet.WizardStates`                   | `ACTIVE`, `LOCKED`, `isLocked(state)`.                                                                                                                                                              |
 
 ## URL Parameters
 

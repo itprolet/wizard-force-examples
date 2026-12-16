@@ -31,14 +31,14 @@ The plan has a mistake, listed in the message: a step without a page, a conditio
 
 ## "You do not have access to this form. ..." (`Wizard_err_no_access`)
 
-The user does not have `prolet__Wizard_Framework_User`, or a field was taken away. Assign the permission set. On a site, its users can get it too from 0.2.0.5 (up to 0.2.0.4 their license refuses it, because it gives the Wizard app); its guests cannot use a wizard at all.
+The user does not have `prolet__Wizard_Framework_User`, or a field was taken away. Assign the permission set. On a site, its users can get it too; its guests cannot use a wizard at all.
 
 - **Without the permission set at all**, Salesforce refuses the wizard's controller before the package's code runs, and the wizard shows this message instead of the platform's. The platform's text is in the browser console: "You do not have access to the Apex class named 'WizardController'." in Lightning Experience and on an Aura site, "The Apex request is invalid." on an LWR site. A user who has the set and still sees this message on an LWR site has another cause: look at the console.
 - **With the classes from the profile or another permission set**, but without the object or one of its fields, the package refuses the read or the write. The exact field is in the user's debug log.
 
 ## "The Apex request is invalid" / "You do not have access to the Apex class named ..."
 
-Up to the 0.2.0.5 beta the wizard showed Salesforce's own message when the user may not call its controller. From 0.2.0 it shows `Wizard_err_no_access` (above). Another component of yours that calls the package's classes still gets the platform's text: assign `prolet__Wizard_Framework_User` (it gives the classes).
+When the user may not call the wizard's controller, the wizard shows `Wizard_err_no_access` (above), not Salesforce's own message. Another component of yours that calls the package's classes still gets the platform's text: assign `prolet__Wizard_Framework_User` (it gives the classes).
 
 ## "You can view this form but not change it." (`Wizard_err_read_only`)
 
@@ -50,7 +50,7 @@ A guest of an Experience Cloud site (not signed in) opened a wizard. Guests are 
 
 ## "The type of a wizard does not change after it is created. ..." (`Wizard_err_type_fixed`)
 
-Something changed `prolet__Wizard_Type__c` of a wizard whose type has its setup: an inline edit, Data Loader, a flow or your Apex. Start a new wizard of the other type. To repair wizards whose `Wizard_Setup__mdt` record was renamed or deleted, see [The Type of a Wizard](deployment-security-testing.md#the-type-of-a-wizard).
+Something changed `prolet__Wizard_Type__c` of a wizard whose type has its setup: an inline edit, Data Loader, a flow or your Apex. Start a new wizard of the other type. To repair wizards whose `prolet__Wizard_Setup__mdt` record was renamed or deleted, see [The Type of a Wizard](deployment-security-testing.md#the-type-of-a-wizard).
 
 ## "Unknown wizard type ..." (`Wizard_err_unknown_type`)
 
@@ -74,7 +74,7 @@ Two saves of one wizard at the same moment (a double click, two tabs). Trying ag
 
 ## A lookup shows "The list could not be loaded"
 
-The browser always gets this one message; the reason is in the debug log of the user. Common ones: the setting has neither a query nor a class, the class is not found (it is not `global`, or in an org with its own namespace, write `myns.MyLookup`), the user lacks the `RequiredPermission__c`, or the query selects a field the user may not read. A message in the list itself names what the page did not pass: "lookup-name is missing", "key-field is missing", "name-field is missing", or "key-field and name-field are missing".
+The browser always gets this one message; the reason is in the debug log of the user. Common ones: the setting has neither a query nor a class, the class is not found (it is not `global`, or in an org with its own namespace, write `myns.MyLookup`), the user lacks the `prolet__RequiredPermission__c`, or the query selects a field the user may not read. A message in the list itself names what the page did not pass: "lookup-name is missing", "key-field is missing", "name-field is missing", or "key-field and name-field are missing".
 
 ## A page stays empty, or the wizard waits
 
