@@ -11,7 +11,7 @@ The records and values the wizard works with: the wizard record, its states and 
 - [Home](index.md) · [Framework Concepts](framework-concepts.md) · [Getting Started](getting-started.md) · [Build a Wizard](build-a-wizard.md)
 - [Registry API](registry-api.md) · [Apex Extension Points](apex-extension-points.md) · [Validation](validation.md) · [Data Model](data-model.md)
 - [LWC Components](lwc-components.md) · [Themes](themes.md) · [Locked Wizards](locked-wizards.md) · [Namespace](namespace.md)
-- [Deployment, Security, and Testing](deployment-security-testing.md) · [Troubleshooting](troubleshooting.md) · [GitHub Pages Setup](github-pages-setup.md)
+- [Deployment, Security, and Testing](deployment-security-testing.md) · [Troubleshooting](troubleshooting.md) · [Release Notes](release-notes.md) · [GitHub Pages Setup](github-pages-setup.md)
 
 ## `prolet__Wizard__c`
 
@@ -58,22 +58,21 @@ One record per wizard type. Its `DeveloperName` is the type.
 
 The plan is checked when a wizard opens: a step without a page, a condition with a single value instead of an object, the same step twice in branches that can show together, or JSON that is not an object stop the wizard with `Invalid Wizard_Setup__mdt.Plan__c: ...`, listing every problem.
 
-## Constants: `prolet__Wizard_Contstant__mdt`
+## Constants: `prolet__Wizard_Constant__mdt`
 
-A value per `DeveloperName` in `prolet__Value__c`, read as `$con.Name` in the plan and the rules (`"pattern": "$con.regex_cyrillic"`). Only the constants a wizard's plan or rules name reach the browser. Your Apex reads them with a query: `[SELECT prolet__Value__c FROM prolet__Wizard_Contstant__mdt WHERE DeveloperName = 'Name']`. Not with `getInstance('Name')`: `prolet__Value__c` is a long text, and `getInstance` / `getAll` cut it at 255 characters, so a long pattern would differ from what the rules get.
+A value per `DeveloperName` in `prolet__Value__c`, read as `$con.Name` in the plan and the rules (`"pattern": "$con.regex_cyrillic"`). Only the constants a wizard's plan or rules name reach the browser. Your Apex reads them with a query: `[SELECT prolet__Value__c FROM prolet__Wizard_Constant__mdt WHERE DeveloperName = 'Name']`. Not with `getInstance('Name')`: `prolet__Value__c` is a long text, and `getInstance` / `getAll` cut it at 255 characters, so a long pattern would differ from what the rules get.
 
 ## The DTOs
 
 Your Apex meets these global classes:
 
-| Class                                              | What it is                                                                                                                                                                                          |
-| -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `prolet.WizardPageData`                            | A step: `title`, `page`, `initParams` (texts) and `paramsJson` (the step's parameters with their types).                                                                                            |
-| `prolet.WizardPageRules`                           | The rules of a page, read-only from outside the package: `required`, `hidden`, `readOnly`, `ticked`, `patterns`, `validators`, `pageValidators`, `pageErrors`, `navigationByChild`, `hideProgress`. |
-| `prolet.WizardPageRules.ValidatorEntry`            | One validator in the rules: `validator`, `message`, `properties` (its other settings).                                                                                                              |
-| `prolet.WizardData`, `prolet.WizardNavigationData` | What the wizard reads and what a move returns: the wizard, its pages, rules, version (`pathVersion`), `savedFields`, `noAdvance`.                                                                   |
-| `prolet.WizardVersionChange`                       | `fromVersion` and `pathVersion` of a write; `startChange` / `finish`.                                                                                                                               |
-| `prolet.WizardStates`                              | `ACTIVE`, `LOCKED`, `isLocked(state)`.                                                                                                                                                              |
+| Class                                   | What it is                                                                                                                                                                                          |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `prolet.WizardPageData`                 | A step: `title`, `page`, `initParams` (texts) and `paramsJson` (the step's parameters with their types).                                                                                            |
+| `prolet.WizardPageRules`                | The rules of a page, read-only from outside the package: `required`, `hidden`, `readOnly`, `ticked`, `patterns`, `validators`, `pageValidators`, `pageErrors`, `navigationByChild`, `hideProgress`. |
+| `prolet.WizardPageRules.ValidatorEntry` | One validator in the rules: `validator`, `message`, `properties` (its other settings).                                                                                                              |
+| `prolet.WizardVersionChange`            | `fromVersion` and `pathVersion` of a write; `startChange` / `finish`.                                                                                                                               |
+| `prolet.WizardStates`                   | `ACTIVE`, `LOCKED`, `isLocked(state)`.                                                                                                                                                              |
 
 ## URL Parameters
 
@@ -88,4 +87,4 @@ With `wizard-type-config` the order is: the Id the tab remembers for this type, 
 
 ## Single-Page Mode
 
-A parent component can hold a one-page form itself: nothing is stored, no `prolet__Wizard__c` is created, nothing is sent to the server. The parent passes `plan-config` (one page), `rules-config` (usually with `"hideProgress": true` and `"navigationByChild": true`), `initial-model`, and optionally `wizard-title-config`, `context-config` (`$ctx`) and `constants-config` (`$con`). On every change the wizard sends `wizardchange` with `{ model, page, pageModel, valid, errors }`; `wizardcomplete` comes when the page sends `complete`. See the [embedded example](https://github.com/itprolet/wizard-force-examples/tree/main/examples/embedded).
+A parent component can hold a one-page form itself: nothing is stored, no `prolet__Wizard__c` is created, nothing is sent to the server. The parent passes `plan-config` (one page), `rules-config` (usually with `"hideProgress": true` and `"navigationByChild": true`), `initial-model`, and optionally `wizard-title-config`, `context-config` (`$ctx`) and `constants-config` (`$con`). On every change the wizard sends `wizardchange` with `{ model, page, pageModel, valid, errors }` (copies); `wizardcomplete` comes when the page sends `complete`. See the [embedded example](https://github.com/itprolet/wizard-force-examples/tree/main/examples/embedded).

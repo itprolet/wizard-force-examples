@@ -9,19 +9,20 @@ This repository is for Salesforce developers who want to evaluate the package an
 The documentation is published with GitHub Pages from the `docs/` folder.
 
 - Start here: [docs/index.md](docs/index.md)
+- Install the package (0.2.0): [https://login.salesforce.com/packaging/installPackage.apexp?p0=04tgK000000gbETQAY](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tgK000000gbETQAY) (a sandbox: `test.salesforce.com` instead of `login.salesforce.com`). It needs Lightning Web Security.
 - Install and run a first wizard: [docs/getting-started.md](docs/getting-started.md)
 - Which names need `prolet`: [docs/namespace.md](docs/namespace.md)
 
 ## Examples
 
-Each example is a package directory of its own and deploys on its own, into an org with the package installed. Take them in this order:
+Each example is a package directory of its own and deploys on its own, into an org with the package installed. One exception for the tests: the tests of expense create a `CarRental` wizard, so with `RunLocalTests` deploy carRental before expense. Take them in this order:
 
 | #   | Example                                   | What it shows                                                                                                                                                    |
 | --- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1   | [vacation](examples/vacation)             | The smallest wizard: three pages, required fields only, no Apex; the answers live in `prolet__Wizard__c`                                                         |
 | 2   | [embedded](examples/embedded)             | A single form inside your own component: the plan, rules and answers come from the parent, nothing is stored (`wizardchange` / `wizardcomplete`)                 |
 | 3   | [feedback](examples/feedback)             | A full flow: its own object, a `with sharing` controller, `WizardApi.assertCompleted` / `lock`, pages on `wizardPageBase`, permission set `Feedback_Wizard_User` |
-| 4   | [serviceVisit](examples/serviceVisit)     | A conditional page and two lookups from metadata (`Smart_Lookup_Setting`)                                                                                        |
+| 4   | [serviceVisit](examples/serviceVisit)     | A conditional page and two lookups from metadata (`prolet__Smart_Lookup_Setting__mdt`)                                                                           |
 | 5   | [complaint](examples/complaint)           | Labels, patterns, hints, page errors, a new wizard after a locked one                                                                                            |
 | 6   | [clubMembership](examples/clubMembership) | A lookup written in Apex, `ticked` boxes, `hidden` fields, page validators, translations, its own frame                                                          |
 | 7   | [showcase](examples/showcase)             | Text, combobox, checkbox, button, tabset, datatable and alert in one wizard                                                                                      |

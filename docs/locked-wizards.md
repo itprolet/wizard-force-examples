@@ -11,7 +11,7 @@ A wizard is either `ACTIVE` (the user fills it in) or `LOCKED` (it can only be l
 - [Home](index.md) · [Framework Concepts](framework-concepts.md) · [Getting Started](getting-started.md) · [Build a Wizard](build-a-wizard.md)
 - [Registry API](registry-api.md) · [Apex Extension Points](apex-extension-points.md) · [Validation](validation.md) · [Data Model](data-model.md)
 - [LWC Components](lwc-components.md) · [Themes](themes.md) · [Locked Wizards](locked-wizards.md) · [Namespace](namespace.md)
-- [Deployment, Security, and Testing](deployment-security-testing.md) · [Troubleshooting](troubleshooting.md) · [GitHub Pages Setup](github-pages-setup.md)
+- [Deployment, Security, and Testing](deployment-security-testing.md) · [Troubleshooting](troubleshooting.md) · [Release Notes](release-notes.md) · [GitHub Pages Setup](github-pages-setup.md)
 
 ## The Two States
 
@@ -25,8 +25,8 @@ The field is read-only in the package's permission set and layout. It changes on
 
 - Every write of what the user fills in (answers, page, path) is refused with the label `Wizard_err_locked`.
 - Moving through a locked wizard only shows: nothing is written, no rules are checked, and the pages are those of its saved path (back, forward, or any step of the path).
-- A trigger keeps a locked wizard as it is also against writes outside the package (your Apex, inline edit, a flow, Data Loader): `Model__c`, `Path__c` and `Wizard_Type__c` do not change while it stays locked.
-- The context (`Context__c`) belongs to your process: your Apex can still write it with `prolet.WizardApi.updateContext`, and the wizard stays locked.
+- A trigger keeps a locked wizard as it is also against writes outside the package (your Apex, inline edit, a flow, Data Loader): `prolet__Model__c`, `prolet__Path__c` and `prolet__Wizard_Type__c` do not change while it stays locked.
+- The context (`prolet__Context__c`) belongs to your process: your Apex can still write it with `prolet.WizardApi.updateContext`, and the wizard stays locked.
 
 **In the browser**:
 

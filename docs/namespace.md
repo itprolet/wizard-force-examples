@@ -11,7 +11,7 @@ The Wizard Framework is a managed package with the namespace `prolet`. In your o
 - [Home](index.md) · [Framework Concepts](framework-concepts.md) · [Getting Started](getting-started.md) · [Build a Wizard](build-a-wizard.md)
 - [Registry API](registry-api.md) · [Apex Extension Points](apex-extension-points.md) · [Validation](validation.md) · [Data Model](data-model.md)
 - [LWC Components](lwc-components.md) · [Themes](themes.md) · [Locked Wizards](locked-wizards.md) · [Namespace](namespace.md)
-- [Deployment, Security, and Testing](deployment-security-testing.md) · [Troubleshooting](troubleshooting.md) · [GitHub Pages Setup](github-pages-setup.md)
+- [Deployment, Security, and Testing](deployment-security-testing.md) · [Troubleshooting](troubleshooting.md) · [Release Notes](release-notes.md) · [GitHub Pages Setup](github-pages-setup.md)
 
 ## Where `prolet` Goes
 
@@ -27,7 +27,7 @@ The Wizard Framework is a managed package with the namespace `prolet`. In your o
 | Lookup to a wizard         | `<referenceTo>prolet__Wizard__c</referenceTo>`                                                                     | the field itself stays yours                                    |
 | Custom metadata record     | file `prolet__Wizard_Setup.MyWizard.md-meta.xml`, fields `prolet__Plan__c`, `prolet__Rules__c`, `prolet__Title__c` |                                                                 |
 | Lookup setting             | `prolet__Smart_Lookup_Setting.MyLookup.md-meta.xml`, `prolet__Soql__c`, `prolet__ApexClass__c`                     | the class it names: `MyLookup`                                  |
-| Constant                   | `prolet__Wizard_Contstant.MyConstant.md-meta.xml`, `prolet__Value__c`                                              |                                                                 |
+| Constant                   | `prolet__Wizard_Constant.MyConstant.md-meta.xml`, `prolet__Value__c`                                               |                                                                 |
 | Permission set             | `prolet__Wizard_Framework_User`, `prolet__Wizard_Framework_Back_Office`                                            |                                                                 |
 | Label in Apex              | `System.Label.get('prolet', 'Wizard_err_locked')`                                                                  | `System.Label.My_label`                                         |
 | Label in LWC               | `@salesforce/label/prolet.Wizard_err_locked`                                                                       | `@salesforce/label/c.My_label`                                  |
@@ -37,7 +37,7 @@ The Wizard Framework is a managed package with the namespace `prolet`. In your o
 - **Page names in the plan and the rules** (`"Contact": "ShowcaseContact"`): the registry hands the wizard your constructors, not names to look up.
 - **Your labels in the rules** (`"message": "My_err_label"`): the wizard translates them from your registry.
 - **The rules language**: `$ctx`, `$con`, `required`, `hidden`, ... are written as they are.
-- **The JSON in `Model__c`, `Context__c`, `Path__c`**: its keys are your page and field names.
+- **The JSON in `prolet__Model__c`, `prolet__Context__c`, `prolet__Path__c`**: its keys are your page and field names.
 
 ## A Query in a Lookup Setting
 
@@ -53,13 +53,13 @@ A lookup setting (`prolet__ApexClass__c`) or a validator in the rules names your
 
 ## Apex That Is Not Yours to Call
 
-Only `global` Apex of the package is visible in your org. `prolet.WizardController`, `WizardService`, `WizardUtils` and `SmartLookupCtrl` are `public`: your code cannot call them. (The `Wf*` classes are global, but internal: not part of the contract.) Their uses have a global way:
+Only `global` Apex of the package is visible in your org. `prolet.WizardController`, `WizardService`, `WizardUtils` and `SmartLookupCtrl` are `public`: your code cannot call them. So are the `Wf*` classes (selector, domain, unit of work, query builder). Their uses have a global way:
 
-| Instead of                                       | Use                                                                |
-| ------------------------------------------------ | ------------------------------------------------------------------ |
-| `new WizardSelector()`                           | `prolet.WizardSelector.newInstance()` (a `prolet.IWizardSelector`) |
-| `SmartLookupCtrl.likePattern(text)`              | `prolet.WizardApi.likePattern(text)`                               |
-| `WizardUtils.parsePageRules(page, rules, model)` | `prolet.WizardApi.parsePageRules(page, rules, model)`              |
+| Instead of                                       | Use                                                               |
+| ------------------------------------------------ | ----------------------------------------------------------------- |
+| `new WizardSelector()`                           | `prolet.WizardSelector.newInstance()` (a `prolet.WizardSelector`) |
+| `SmartLookupCtrl.likePattern(text)`              | `prolet.WizardApi.likePattern(text)`                              |
+| `WizardUtils.parsePageRules(page, rules, model)` | `prolet.WizardApi.parsePageRules(page, rules, model)`             |
 
 ## JSON of the Package's Classes
 

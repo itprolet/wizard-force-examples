@@ -1,0 +1,4 @@
+# written by the Salesforce CLI; not formatted by hand
+**/jsconfig.json
+.sf/
+.sfdx/

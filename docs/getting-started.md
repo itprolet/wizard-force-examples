@@ -11,15 +11,22 @@ The smallest working wizard: install the package, deploy the vacation example, p
 - [Home](index.md) · [Framework Concepts](framework-concepts.md) · [Getting Started](getting-started.md) · [Build a Wizard](build-a-wizard.md)
 - [Registry API](registry-api.md) · [Apex Extension Points](apex-extension-points.md) · [Validation](validation.md) · [Data Model](data-model.md)
 - [LWC Components](lwc-components.md) · [Themes](themes.md) · [Locked Wizards](locked-wizards.md) · [Namespace](namespace.md)
-- [Deployment, Security, and Testing](deployment-security-testing.md) · [Troubleshooting](troubleshooting.md) · [GitHub Pages Setup](github-pages-setup.md)
+- [Deployment, Security, and Testing](deployment-security-testing.md) · [Troubleshooting](troubleshooting.md) · [Release Notes](release-notes.md) · [GitHub Pages Setup](github-pages-setup.md)
 
 ## 1. Install the Package
 
-Install the latest version of the Wizard Framework package into a sandbox, a developer org or a scratch org, from its install link or with the CLI. The org needs **Lightning Web Security** (Setup › Session Settings › "Use Lightning Web Security for Lightning web components and Aura components", on by default in new orgs): with Lightning Locker, the framework's table does not load in Lightning Experience, and neither does a wizard with a table on one of its pages (see [Troubleshooting](troubleshooting.md)). The vacation example of this page has no table, so it does not show the problem: the first to fail is the feedback wizard of [Build a Wizard](build-a-wizard.md).
+Install the Wizard Framework package, version 0.2.0 (`04tgK000000gbETQAY`), into a sandbox, a developer org or a scratch org, from its install link or with the CLI:
+
+- a production or developer org: [https://login.salesforce.com/packaging/installPackage.apexp?p0=04tgK000000gbETQAY](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tgK000000gbETQAY)
+- a sandbox: [https://test.salesforce.com/packaging/installPackage.apexp?p0=04tgK000000gbETQAY](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tgK000000gbETQAY)
+
+The org needs **Lightning Web Security** (Setup › Session Settings › "Use Lightning Web Security for Lightning web components and Aura components", on by default in new orgs): with Lightning Locker no wizard loads in Lightning Experience, with or without a table (see [Troubleshooting](troubleshooting.md)).
 
 ```bash
-sf package install --target-org <your org> --package <04t... id of the version> --wait 20
+sf package install --target-org <your org> --package 04tgK000000gbETQAY --wait 20
 ```
+
+The examples of this repo need this version or a later one: they use its `wf-` CSS classes, its icon names and `prolet__Wizard_Constant__mdt`. An org that has an earlier beta (0.2.0.7 or older) uninstalls it first: a beta cannot be upgraded, and 0.2.0.6 and older do not deploy these examples.
 
 The package's namespace is `prolet`. Then give the users who fill in wizards the package's permission set:
 

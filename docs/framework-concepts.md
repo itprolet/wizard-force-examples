@@ -11,7 +11,7 @@ This page explains the runtime model of the Wizard Framework for developers who 
 - [Home](index.md) · [Framework Concepts](framework-concepts.md) · [Getting Started](getting-started.md) · [Build a Wizard](build-a-wizard.md)
 - [Registry API](registry-api.md) · [Apex Extension Points](apex-extension-points.md) · [Validation](validation.md) · [Data Model](data-model.md)
 - [LWC Components](lwc-components.md) · [Themes](themes.md) · [Locked Wizards](locked-wizards.md) · [Namespace](namespace.md)
-- [Deployment, Security, and Testing](deployment-security-testing.md) · [Troubleshooting](troubleshooting.md) · [GitHub Pages Setup](github-pages-setup.md)
+- [Deployment, Security, and Testing](deployment-security-testing.md) · [Troubleshooting](troubleshooting.md) · [Release Notes](release-notes.md) · [GitHub Pages Setup](github-pages-setup.md)
 
 ## Runtime Building Blocks
 
@@ -26,26 +26,26 @@ This page explains the runtime model of the Wizard Framework for developers who 
 
 Each wizard a user fills in is one record:
 
-| Field            | What it holds                                                                                       |
-| ---------------- | --------------------------------------------------------------------------------------------------- |
-| `Wizard_Type__c` | The type: the `DeveloperName` of a `Wizard_Setup__mdt` record. A type without one is refused.       |
-| `Model__c`       | The answers, as JSON: one object per page (`{ "Trip": { "city": "Sofia" } }`).                      |
-| `Context__c`     | The context of the process, as JSON (`$ctx` in the rules). Written by your Apex, never by the user. |
-| `State__c`       | `ACTIVE` (the user fills it in) or `LOCKED` (read-only). Anything but `ACTIVE` counts as locked.    |
-| `Path__c`        | The pages the user went through, in order.                                                          |
-| `PathVersion__c` | The version of the wizard: one more on every real change of the fields above.                       |
+| Field                    | What it holds                                                                                         |
+| ------------------------ | ----------------------------------------------------------------------------------------------------- |
+| `prolet__Wizard_Type__c` | The type: the `DeveloperName` of a `prolet__Wizard_Setup__mdt` record. A type without one is refused. |
+| `prolet__Model__c`       | The answers, as JSON: one object per page (`{ "Trip": { "city": "Sofia" } }`).                        |
+| `prolet__Context__c`     | The context of the process, as JSON (`$ctx` in the rules). Written by your Apex, never by the user.   |
+| `prolet__State__c`       | `ACTIVE` (the user fills it in) or `LOCKED` (read-only). Anything but `ACTIVE` counts as locked.      |
+| `prolet__Path__c`        | The pages the user went through, in order.                                                            |
+| `prolet__PathVersion__c` | The version of the wizard: one more on every real change of the fields above.                         |
 
 A new wizard first shows its first page without a record: the record is created on the first **Next**. Details: [Data Model](data-model.md).
 
 ## The Wizard Type: Plan and Rules
 
-A `Wizard_Setup__mdt` record has three fields:
+A `prolet__Wizard_Setup__mdt` record has three fields:
 
-- `Title__c`: the title of the wizard (a label name or a text).
-- `Plan__c`: the steps, as JSON: each step has a title (its key) and a page name (its value). A step can be shown only under a condition (`"if (...)"`), and can pass parameters to its page.
-- `Rules__c`: per page, what is required, hidden, read-only, which patterns and validators apply, and page-level errors; also under conditions.
+- `prolet__Title__c`: the title of the wizard (a label name or a text).
+- `prolet__Plan__c`: the steps, as JSON: each step has a title (its key) and a page name (its value). A step can be shown only under a condition (`"if (...)"`), and can pass parameters to its page.
+- `prolet__Rules__c`: per page, what is required, hidden, read-only, which patterns and validators apply, and page-level errors; also under conditions.
 
-Conditions read the answers (`city = 'Sofia'`, `Contact.kind = 'company'` for another page), the context (`$ctx.status`) and the constants the setup names (`$con.MAX_DAYS`, from `Wizard_Contstant__mdt`). The browser and the server read them the same way.
+Conditions read the answers (`city = 'Sofia'`, `Contact.kind = 'company'` for another page), the context (`$ctx.status`) and the constants the setup names (`$con.MAX_DAYS`, from `prolet__Wizard_Constant__mdt`). The browser and the server read them the same way.
 
 A page name in the plan must be a key of the page registry; otherwise the wizard cannot show that page.
 
@@ -71,7 +71,7 @@ The wizard does the moving and the checks; the page renders and reacts to its ow
 - **Previous** goes back without checks.
 - **A step of the progress bar** goes back to an earlier page of the path. Later pages are reached one at a time, with **Next**. (In a locked wizard every page of its path can be opened, forward too.)
 
-`prolet.WizardNavigationMode` is the direction of a move: `FORWARD`, `BACKWARD` or `JUMP` (to a step). It is not a policy.
+A move goes `FORWARD`, `BACKWARD` or `JUMP` (to a step). These are directions inside the package, not a policy, and not part of its API.
 
 Each move sends the version of the wizard the tab has. If another tab, another browser or your own Apex changed the wizard in between, the server refuses the move, saves nothing, and the wizard shows the latest saved state with a warning (code `WIZARD_PATH_VERSION_CONFLICT`).
 

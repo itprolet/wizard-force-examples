@@ -11,7 +11,7 @@ Only `global` Apex of a managed package can be used from your org. This page lis
 - [Home](index.md) · [Framework Concepts](framework-concepts.md) · [Getting Started](getting-started.md) · [Build a Wizard](build-a-wizard.md)
 - [Registry API](registry-api.md) · [Apex Extension Points](apex-extension-points.md) · [Validation](validation.md) · [Data Model](data-model.md)
 - [LWC Components](lwc-components.md) · [Themes](themes.md) · [Locked Wizards](locked-wizards.md) · [Namespace](namespace.md)
-- [Deployment, Security, and Testing](deployment-security-testing.md) · [Troubleshooting](troubleshooting.md) · [GitHub Pages Setup](github-pages-setup.md)
+- [Deployment, Security, and Testing](deployment-security-testing.md) · [Troubleshooting](troubleshooting.md) · [Release Notes](release-notes.md) · [GitHub Pages Setup](github-pages-setup.md)
 
 ## `prolet.WizardApi`
 
@@ -55,11 +55,11 @@ When your Apex writes a wizard itself during a page's action, wrap the writes so
 ## Reading Wizards: `prolet.WizardSelector`
 
 ```apex
-prolet.IWizardSelector selector = prolet.WizardSelector.newInstance();
+prolet.WizardSelector selector = prolet.WizardSelector.newInstance();
 List<prolet__Wizard__c> wizards = selector.selectByIds(wizardId);
 ```
 
-`prolet.IWizardSelector` has `selectByIds(Id)`, `selectByIds(Set<Id>)`, `selectById(Id)`, `selectByIdForUpdate(Id)`, `selectByType(Set<String>)`, `selectByUserIdAndStateAndType(Id, String, String)`, `selectTypeById(Id)` and `selectStateById(Id)`. It runs with the sharing of the class that calls it. `new WizardSelector()` is not available outside the package; use `newInstance()`.
+`prolet.WizardSelector` has `selectByIds(Id)`, `selectByIds(Set<Id>)`, `selectById(Id)`, `selectByIdForUpdate(Id)`, `selectByType(Set<String>)`, `selectTypeById(Id)` and `selectStateById(Id)`. It runs with the sharing of the class that calls it. `new WizardSelector()` is not available outside the package; use `newInstance()`.
 
 ## Validators: `prolet.IValidator` and `prolet.IPageValidator`
 
@@ -98,4 +98,4 @@ A `prolet__Smart_Lookup_Setting__mdt` record can name your class (`prolet__ApexC
 
 ## Not Part of the Contract
 
-`WizardController`, `WizardService`, `WizardUtils` and `SmartLookupCtrl` are `public`: your org cannot call them. The `Wf*` classes (selector, domain, unit of work, query builder) are `global` because the package's own global classes build on them, but they are not part of the contract: do not extend or call them, they may change in any version.
+`WizardController`, `WizardService`, `WizardUtils` and `SmartLookupCtrl` are `public`: your org cannot call them. So are the `Wf*` classes (selector, domain, unit of work, query builder), the data classes the browser gets (`WizardData`, `WizardNavigationData`, `WizardPathData`, `WizardNavigationMode`), the interface `IWizardSelector` and `ValidatePattern`: what this page lists is all of the global API.
