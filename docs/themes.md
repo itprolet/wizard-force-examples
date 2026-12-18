@@ -45,8 +45,10 @@ Your pages import the package's styles and add their own:
 @import "prolet/styles";
 
 .my-note {
-  color: var(--color-regular);
+  color: var(--wf-color-regular);
 }
 ```
+
+The package's variables start with `--wf-`: the colors are `--wf-color-*` (`--wf-color-primary-default`, `--wf-color-regular` …), the corners `--wf-border-*-radius`, and the shapes `--wf-shape-*`. Versions before 0.2.0 named them `--color-*`, `--border-*-radius` and `--wizard-shape-*`; a page that reads or sets them changes the names. A registry styled with Wizard Maker before this has `--wizard-shape-*` in its `WIZARD-MAKER:style` block, which the wizard no longer reads (it falls back to the round shape): run `npm run make style` again, and the block is written with the new names.
 
 The [carRental example](https://github.com/itprolet/wizard-force-examples/tree/main/examples/carRental) goes further: a frame of its own around the wizard, tiles and photos.
