@@ -128,7 +128,8 @@ export default class ExpenseItems extends ExpensePageBase {
         align: "right",
         width: "48px",
         typeData: {
-          icon: "edit",
+          icon: "edit-3",
+          title: this._l.Expense_act_edit,
           dataField: "id",
           disabled: (row) => !this.canEdit(row),
           callback: (event) => this.editRow(event)
@@ -142,6 +143,7 @@ export default class ExpenseItems extends ExpensePageBase {
         width: "48px",
         typeData: {
           icon: "x",
+          title: this._l.Expense_act_remove,
           dataField: "id",
           disabled: (row) => !this.canDelete(row),
           callback: (event) => this.deleteRow(event)

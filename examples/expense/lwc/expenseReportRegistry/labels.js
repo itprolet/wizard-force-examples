@@ -38,6 +38,8 @@ import Expense_opt_other from "@salesforce/label/c.Expense_opt_other";
 import Expense_act_add from "@salesforce/label/c.Expense_act_add";
 import Expense_act_save from "@salesforce/label/c.Expense_act_save";
 import Expense_act_cancel from "@salesforce/label/c.Expense_act_cancel";
+import Expense_act_edit from "@salesforce/label/c.Expense_act_edit";
+import Expense_act_remove from "@salesforce/label/c.Expense_act_remove";
 import Expense_act_submit from "@salesforce/label/c.Expense_act_submit";
 import Expense_act_resubmit from "@salesforce/label/c.Expense_act_resubmit";
 import Expense_act_new from "@salesforce/label/c.Expense_act_new";
@@ -100,6 +102,8 @@ const L = {
   Expense_act_add,
   Expense_act_save,
   Expense_act_cancel,
+  Expense_act_edit,
+  Expense_act_remove,
   Expense_act_submit,
   Expense_act_resubmit,
   Expense_act_new,

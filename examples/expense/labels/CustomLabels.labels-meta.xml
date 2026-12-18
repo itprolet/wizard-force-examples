@@ -22,6 +22,20 @@
         <value>Cancel</value>
     </labels>
     <labels>
+        <fullName>Expense_act_edit</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Expense_act_edit</shortDescription>
+        <value>Edit</value>
+    </labels>
+    <labels>
+        <fullName>Expense_act_remove</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Expense_act_remove</shortDescription>
+        <value>Remove</value>
+    </labels>
+    <labels>
         <fullName>Expense_act_new</fullName>
         <language>en_US</language>
         <protected>false</protected>

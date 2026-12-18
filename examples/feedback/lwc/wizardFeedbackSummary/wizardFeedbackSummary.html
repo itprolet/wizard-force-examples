@@ -1,7 +1,7 @@
 <template>
-  <article class="eh-page slds-m-around_medium">
+  <article class="wf-page slds-m-around_medium">
     <section>
-      <h2 class="eh-header eh-divider">Your feedback</h2>
+      <h2 class="wf-header wf-divider">Your feedback</h2>
       <div class="slds-grid slds-gutters_x-small slds-wrap">
         <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
           <prolet-input-text
@@ -38,19 +38,12 @@
       </div>
     </section>
 
-    <section>
-      <h2 class="section-title">Таблица с данни</h2>
-      <prolet-elem-datatable
-        columns={tableColumns}
-        data={tableData}
-      ></prolet-elem-datatable>
-    </section>
-
     <prolet-input-checkbox
       label="I agree to the processing of my personal data (GDPR)."
       name="feedbackAgreeGdpr"
       data-name="feedbackAgreeGdpr"
       checked={isAgreeGdprChecked}
+      read-only={isLockedWizard}
       onchange={handleAgree}
     >
     </prolet-input-checkbox>
@@ -66,7 +59,7 @@
 
     <template lwc:if={showOwnButtons}>
       <div
-        class="eh-wizard-buttons slds-grid slds-grid_align-spread slds-m-top_large"
+        class="wf-wizard-buttons slds-grid slds-grid_align-spread slds-m-top_large"
       >
         <prolet-input-button onclicked={handleBack} disabled={isSubmitting}
           >{labels.Wizard_act_back}</prolet-input-button

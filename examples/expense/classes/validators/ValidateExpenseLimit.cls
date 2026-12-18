@@ -5,7 +5,7 @@
  *   "pageValidators": [
  *     { "validator": "ValidateExpenseLimit", "limit": "$con.Expense_Trip_Limit", "message": "Expense_err_limit" }
  *   ]
- * `$con.Expense_Trip_Limit` is replaced by the framework with Wizard_Contstant__mdt.Expense_Trip_Limit.Value__c.
+ * `$con.Expense_Trip_Limit` is replaced by the framework with Wizard_Constant__mdt.Expense_Trip_Limit.Value__c.
  * Every property except `validator` and `message` is available in `entry.properties`.
  *
  * The same check runs on the client via the JS function registered as `ValidateExpenseLimit`

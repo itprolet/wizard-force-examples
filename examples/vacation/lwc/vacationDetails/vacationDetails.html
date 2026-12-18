@@ -1,5 +1,5 @@
 <template>
-  <article class="eh-page">
+  <article class="wf-page">
     <section>
       <div class="slds-m-around_medium">
         <prolet-input-text
@@ -9,6 +9,7 @@
           value={data.startDate}
           required={required.startDate}
           error={errors.startDate}
+          read-only={_readOnly.startDate}
           onchange={changeHandler}
         ></prolet-input-text>
         <prolet-input-text
@@ -18,6 +19,7 @@
           value={data.endDate}
           required={required.endDate}
           error={errors.endDate}
+          read-only={_readOnly.endDate}
           onchange={changeHandler}
         ></prolet-input-text>
         <prolet-input-combobox
@@ -27,6 +29,7 @@
           value={data.type}
           required={required.type}
           error={errors.type}
+          read-only={_readOnly.type}
           onchange={changeHandler}
         ></prolet-input-combobox>
         <prolet-input-text
@@ -36,6 +39,7 @@
           value={data.comment}
           required={required.comment}
           error={errors.comment}
+          read-only={_readOnly.comment}
           onchange={changeHandler}
         ></prolet-input-text>
       </div>

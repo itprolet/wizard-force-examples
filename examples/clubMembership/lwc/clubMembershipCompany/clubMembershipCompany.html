@@ -8,7 +8,7 @@
     state={state}
     errors={errors}
   >
-    <article class="eh-page">
+    <article class="wf-page">
       <section>
         <div class="slds-m-around_medium">
           <!-- WIZARD-MAKER:layout (arranged with "npm run make layout") -->
@@ -23,6 +23,7 @@
                 selected-name={data.companyName}
                 required={required.company}
                 error={errors.company}
+                read-only={_readOnly.company}
                 onsmartlookupselected={companySelected}
               ></prolet-input-suggester>
             </div>
@@ -38,6 +39,7 @@
                 selected-name={data.contactPersonName}
                 required={required.contactPerson}
                 error={errors.contactPerson}
+                read-only={_readOnly.contactPerson}
                 onsmartlookupselected={contactPersonSelected}
               ></prolet-input-suggester>
             </div>
@@ -51,6 +53,7 @@
                 selected-name={data.partnerClubName}
                 required={required.partnerClub}
                 error={errors.partnerClub}
+                read-only={_readOnly.partnerClub}
                 onsmartlookupselected={partnerClubSelected}
               ></prolet-input-suggester>
             </div>
@@ -64,6 +67,7 @@
                 selected-name={data.bigClientName}
                 required={required.bigClient}
                 error={errors.bigClient}
+                read-only={_readOnly.bigClient}
                 onsmartlookupselected={bigClientSelected}
               ></prolet-input-suggester>
             </div>
@@ -77,6 +81,7 @@
                 selected-name={data.referredByName}
                 required={required.referredBy}
                 error={errors.referredBy}
+                read-only={_readOnly.referredBy}
                 onsmartlookupselected={referredBySelected}
               ></prolet-input-suggester>
             </div>
@@ -88,6 +93,7 @@
                 value={data.vatNumber}
                 required={required.vatNumber}
                 error={errors.vatNumber}
+                read-only={_readOnly.vatNumber}
                 onchange={changeHandler}
               ></prolet-input-text>
             </div>

@@ -43,7 +43,7 @@ public inherited sharing class ExpenseReportService implements IExpenseReportSer
     public static final String STATUS_CHANGES_REQUESTED = 'Changes Requested';
     public static final String STATUS_APPROVED = 'Approved';
 
-    /** Wizard_Contstant__mdt records holding the per-diem rate for each destination type */
+    /** Wizard_Constant__mdt records holding the per-diem rate for each destination type */
     private static final Map<String, String> PER_DIEM_CONSTANTS = new Map<String, String>{
             'domestic' => 'Expense_PerDiem_Domestic',
             'eu' => 'Expense_PerDiem_EU',
@@ -54,7 +54,7 @@ public inherited sharing class ExpenseReportService implements IExpenseReportSer
             'domestic' => 40, 'eu' => 90, 'international' => 120
     };
 
-    private static final prolet.IWizardSelector selector = prolet.WizardSelector.newInstance();
+    private static final prolet.WizardSelector selector = prolet.WizardSelector.newInstance();
 
     // ------------------------------------------------------------------ submit
 
@@ -609,8 +609,8 @@ public inherited sharing class ExpenseReportService implements IExpenseReportSer
             return fallback;
         }
         // a query, not getInstance: getInstance cuts a long text field at 255 characters
-        List<prolet__Wizard_Contstant__mdt> constants = [
-            SELECT prolet__Value__c FROM prolet__Wizard_Contstant__mdt WHERE DeveloperName = :constantName LIMIT 1
+        List<prolet__Wizard_Constant__mdt> constants = [
+            SELECT prolet__Value__c FROM prolet__Wizard_Constant__mdt WHERE DeveloperName = :constantName LIMIT 1
         ];
         Decimal value = constants.isEmpty() ? null : toDecimal(constants[0].prolet__Value__c);
         return value != null && value > 0 ? value : fallback;

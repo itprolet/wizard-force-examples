@@ -8,7 +8,7 @@ import TILE_6 from "@salesforce/resourceUrl/CarRentalTileCarCarClassLuxury";
 
 /**
  * The picture tiles of the carRental wizard: a dropdown shown as cards to click.
- *   <c-car-rental-tiles label=… name="…" items={…Options} value={data.…} required={…} error={…}
+ *   <c-car-rental-tiles label=… name="…" items={…Options} value={data.…} required={…} error={…} read-only={…}
  *     page={page} onchange={changeHandler}></c-car-rental-tiles>
  * It sends "change" with { name, value }, as the framework's dropdown does.
  *
@@ -34,8 +34,20 @@ export default class CarRentalTiles extends LightningElement {
   @api value;
   @api required;
   @api error;
+  /** Only looked at (a locked wizard): a click or an arrow key chooses nothing */
+  @api readOnly;
   /** The page the tiles are on: their photos are found with it. */
   @api page;
+
+  /** The radio group says that it cannot be changed (no attribute otherwise, as the fields) */
+  get ariaReadOnly() {
+    return this.readOnly ? "true" : null;
+  }
+
+  /** wf-readonly, as the fields: a read-only group does not look clickable */
+  get tilesClass() {
+    return this.readOnly ? "tiles wf-readonly" : "tiles";
+  }
 
   get tiles() {
     const photoOf = (item) => PHOTOS[`${this.page}.${this.name}.${item.value}`];
@@ -70,6 +82,9 @@ export default class CarRentalTiles extends LightningElement {
   }
 
   choose(value) {
+    if (this.readOnly) {
+      return;
+    }
     this.dispatchEvent(
       new CustomEvent("change", { detail: { name: this.name, value } })
     );

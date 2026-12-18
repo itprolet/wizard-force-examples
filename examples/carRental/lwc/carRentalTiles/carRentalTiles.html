@@ -1,6 +1,6 @@
 <template>
   <fieldset class="tiles-field">
-    <legend class="slds-form-element__label eh-input-label tiles-label">
+    <legend class="slds-form-element__label wf-input-label tiles-label">
       <abbr
         lwc:if={required}
         class="slds-required"
@@ -9,7 +9,12 @@
       ></abbr>
       {label}
     </legend>
-    <div class="tiles" role="radiogroup" onkeydown={handleKeydown}>
+    <div
+      class={tilesClass}
+      role="radiogroup"
+      aria-readonly={ariaReadOnly}
+      onkeydown={handleKeydown}
+    >
       <template for:each={tiles} for:item="tile">
         <button
           key={tile.value}

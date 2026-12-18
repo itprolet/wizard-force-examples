@@ -1,5 +1,5 @@
 <template>
-  <article class="eh-page">
+  <article class="wf-page">
     <section>
       <div class="slds-m-around_medium">
         <prolet-input-text
@@ -9,6 +9,7 @@
           value={data.problem}
           required={required.problem}
           error={errors.problem}
+          read-only={_readOnly.problem}
           onchange={changeHandler}
           multiline
         ></prolet-input-text>
@@ -17,6 +18,7 @@
           name="underWarranty"
           checked={data.underWarranty}
           error={errors.underWarranty}
+          read-only={_readOnly.underWarranty}
           onchange={changeHandler}
         ></prolet-input-checkbox>
         <prolet-input-fixed
@@ -26,6 +28,7 @@
           value={data.serialCode}
           required={required.serialCode}
           error={errors.serialCode}
+          read-only={_readOnly.serialCode}
           onchange={changeHandler}
         ></prolet-input-fixed>
         <!-- WIZARD-MAKER example: show fields only when a condition is true.

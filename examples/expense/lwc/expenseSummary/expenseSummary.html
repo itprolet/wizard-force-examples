@@ -1,5 +1,5 @@
 <template>
-  <article class="eh-page">
+  <article class="wf-page">
     <!-- state banners -->
     <template lwc:if={isApproved}>
       <section>
@@ -25,7 +25,7 @@
 
     <!-- Trip -->
     <section>
-      <h2 class="eh-header eh-divider">{_l.Expense_pag_trip}</h2>
+      <h2 class="wf-header wf-divider">{_l.Expense_pag_trip}</h2>
       <div class="slds-grid slds-gutters_x-small slds-wrap">
         <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
           <prolet-input-text
@@ -100,7 +100,7 @@
 
     <!-- Expenses -->
     <section>
-      <h2 class="eh-header eh-divider">{_l.Expense_pag_items}</h2>
+      <h2 class="wf-header wf-divider">{_l.Expense_pag_items}</h2>
       <prolet-elem-datatable
         columns={expenseColumns}
         data={expenseRows}
@@ -120,7 +120,7 @@
 
     <!-- Reimbursement -->
     <section>
-      <h2 class="eh-header eh-divider">{_l.Expense_pag_reimbursement}</h2>
+      <h2 class="wf-header wf-divider">{_l.Expense_pag_reimbursement}</h2>
       <div class="slds-grid slds-gutters_x-small slds-wrap">
         <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
           <prolet-input-text
@@ -158,7 +158,7 @@
         </section>
       </template>
       <div
-        class="eh-wizard-buttons slds-grid slds-grid_align-spread slds-m-top_large"
+        class="wf-wizard-buttons slds-grid slds-grid_align-spread slds-m-top_large"
       >
         <prolet-input-button onclicked={handleBack} disabled={isSubmitting}
           >{_l.Expense_act_back}</prolet-input-button
@@ -174,7 +174,7 @@
     </template>
     <template lwc:else>
       <div
-        class="eh-wizard-buttons slds-grid slds-grid_align-end slds-m-top_large"
+        class="wf-wizard-buttons slds-grid slds-grid_align-end slds-m-top_large"
       >
         <prolet-input-button classname="active" onclicked={startNewReport}
           >{_l.Expense_act_new}</prolet-input-button

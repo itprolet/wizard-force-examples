@@ -26,8 +26,8 @@
   align-items: center;
   gap: 0.375rem;
   text-align: center;
-  color: var(--color-border);
-  font-size: var(--eh-font-size-small);
+  color: var(--wf-color-border);
+  font-size: var(--wf-font-size-small);
 }
 /* the line from the step before to this one */
 .stepper .step + .step::before {
@@ -37,11 +37,11 @@
   right: calc(50% + 1.125rem);
   left: calc(-50% + 1.125rem);
   height: 2px;
-  background-color: var(--color-border-light);
+  background-color: var(--wf-color-border-light);
 }
 .stepper .step.passed::before,
 .stepper .step.active::before {
-  background-color: var(--color-regular);
+  background-color: var(--wf-color-regular);
 }
 .stepper .step-number {
   display: flex;
@@ -49,28 +49,28 @@
   justify-content: center;
   width: 1.75rem;
   height: 1.75rem;
-  border-radius: var(--border-step-radius);
-  border: 2px solid var(--color-border-light);
-  background-color: var(--color-white);
+  border-radius: var(--wf-border-step-radius);
+  border: 2px solid var(--wf-color-border-light);
+  background-color: var(--wf-color-white);
   font-weight: bold;
 }
 .stepper .step.passed {
-  color: var(--color-regular);
+  color: var(--wf-color-regular);
   cursor: pointer;
 }
 .stepper .step.passed .step-number {
-  border-color: var(--color-regular);
-  background-color: var(--color-regular);
-  color: var(--color-white);
+  border-color: var(--wf-color-regular);
+  background-color: var(--wf-color-regular);
+  color: var(--wf-color-white);
 }
 .stepper .step.active {
-  color: var(--color-regular);
+  color: var(--wf-color-regular);
   font-weight: bold;
 }
 .stepper .step.active .step-number {
-  border-color: var(--color-active);
-  background-color: var(--color-active);
-  color: var(--color-regular);
+  border-color: var(--wf-color-active);
+  background-color: var(--wf-color-active);
+  color: var(--wf-color-regular);
 }
 /* a finished step is a button: it looks like the step, and the keyboard shows where it is */
 .stepper .step-go {
@@ -92,9 +92,9 @@
   cursor: pointer;
 }
 .stepper .step-go:focus-visible {
-  outline: 2px solid var(--color-regular);
+  outline: 2px solid var(--wf-color-regular);
   outline-offset: 2px;
-  border-radius: var(--border-button-radius);
+  border-radius: var(--wf-border-button-radius);
 }
 @media (max-width: 30em) {
   /* on a phone only the numbers: the title of the step is above the fields */
@@ -123,13 +123,13 @@
 /* Next while the wizard goes to the next step: a small turning ring (a second click is ignored by the wizard) */
 .frame-button.busy {
   position: relative;
-  padding-right: calc(var(--eh-spacing-larger) + 1.25rem);
+  padding-right: calc(var(--wf-spacing-larger) + 1.25rem);
   cursor: progress;
 }
 .frame-button.busy::after {
   content: "";
   position: absolute;
-  right: var(--eh-spacing-regular);
+  right: var(--wf-spacing-regular);
   top: 50%;
   width: 0.875rem;
   height: 0.875rem;
@@ -147,15 +147,15 @@
 
 /* on a phone Back and Next stay at the bottom of the screen while a long step scrolls */
 @media (max-width: 30em) {
-  .eh-wizard-buttons {
+  .wf-wizard-buttons {
     position: sticky;
     bottom: 0;
     z-index: 1;
-    margin-left: calc(-1 * var(--eh-spacing-regular));
-    margin-right: calc(-1 * var(--eh-spacing-regular));
-    padding: var(--eh-spacing-smaller) var(--eh-spacing-regular);
-    background-color: var(--color-white);
-    box-shadow: 0 -0.25rem 0.75rem var(--color-shadow);
+    margin-left: calc(-1 * var(--wf-spacing-regular));
+    margin-right: calc(-1 * var(--wf-spacing-regular));
+    padding: var(--wf-spacing-smaller) var(--wf-spacing-regular);
+    background-color: var(--wf-color-white);
+    box-shadow: 0 -0.25rem 0.75rem var(--wf-color-shadow);
   }
 }
 
@@ -169,15 +169,15 @@
   }
 }
 
-/* Back and Next: the framework's buttons (eh-button), Back with a line instead of a fill */
+/* Back and Next: the framework's buttons (wf-button), Back with a line instead of a fill */
 .frame-button {
   min-height: 2.5rem;
-  padding: 0 var(--eh-spacing-larger);
+  padding: 0 var(--wf-spacing-larger);
 }
 .frame-button.back {
-  background-color: var(--color-white) !important;
-  color: var(--color-regular) !important;
-  border: 1px solid var(--color-regular) !important;
+  background-color: var(--wf-color-white) !important;
+  color: var(--wf-color-regular) !important;
+  border: 1px solid var(--wf-color-regular) !important;
 }
 @media (max-width: 30em) {
   /* on a phone the buttons are easy to hit */
@@ -188,8 +188,8 @@
 
 /* the look: the background behind the page (its colours or photo are set by the .js file) */
 .look {
-  padding: var(--eh-spacing-larger);
-  border-radius: var(--border-box-radius);
+  padding: var(--wf-spacing-larger);
+  border-radius: var(--wf-border-box-radius);
   background-position: center;
   background-size: cover;
 }
@@ -209,13 +209,13 @@
 @media (max-width: 30em) {
   /* on a phone: less room around the fields */
   .look {
-    padding: var(--eh-spacing-smaller);
+    padding: var(--wf-spacing-smaller);
   }
   .look-none {
     padding: 0;
   }
   .sheet.card .sheet-content {
-    padding: var(--eh-spacing-regular);
+    padding: var(--wf-spacing-regular);
   }
 }
 .sheet {
@@ -228,19 +228,19 @@
   display: flex;
   flex-direction: column;
 }
-.sheet-content > .eh-wizard-buttons {
+.sheet-content > .wf-wizard-buttons {
   margin-top: auto !important;
-  padding-top: var(--eh-spacing-larger);
+  padding-top: var(--wf-spacing-larger);
 }
 
 /* the fields on a white card */
 .sheet.card {
-  background-color: var(--color-white);
-  border-radius: var(--border-box-radius);
-  box-shadow: 0 0.5rem 1.5rem var(--color-shadow);
+  background-color: var(--wf-color-white);
+  border-radius: var(--wf-border-box-radius);
+  box-shadow: 0 0.5rem 1.5rem var(--wf-color-shadow);
 }
 .sheet.card .sheet-content {
-  padding: var(--eh-spacing-larger);
+  padding: var(--wf-spacing-larger);
 }
 
 /* the photo above the fields: as wide as the card, cut to the same height on every page */

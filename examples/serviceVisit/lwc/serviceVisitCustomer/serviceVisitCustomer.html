@@ -1,5 +1,5 @@
 <template>
-  <article class="eh-page">
+  <article class="wf-page">
     <section>
       <div class="slds-m-around_medium">
         <prolet-input-suggester
@@ -11,6 +11,7 @@
           selected-name={data.accountName}
           required={required.account}
           error={errors.account}
+          read-only={_readOnly.account}
           onsmartlookupselected={accountSelected}
         ></prolet-input-suggester>
         <prolet-input-suggester
@@ -24,6 +25,7 @@
           selected-name={data.contactName}
           required={required.contact}
           error={errors.contact}
+          read-only={_readOnly.contact}
           onsmartlookupselected={contactSelected}
         ></prolet-input-suggester>
         <prolet-input-text
@@ -33,6 +35,7 @@
           value={data.contactEmail}
           required={required.contactEmail}
           error={errors.contactEmail}
+          read-only={_readOnly.contactEmail}
           onchange={changeHandler}
         ></prolet-input-text>
         <!-- WIZARD-MAKER example: show fields only when a condition is true.

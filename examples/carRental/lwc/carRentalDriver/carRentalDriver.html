@@ -8,12 +8,12 @@
     state={state}
     errors={errors}
   >
-    <article class="eh-page">
+    <article class="wf-page">
       <section>
         <div class="slds-m-around_medium">
           <!-- WIZARD-MAKER:layout (arranged with "npm run make layout") -->
           <section class="wm-section wm-box">
-            <h2 class="eh-header eh-divider">
+            <h2 class="wf-header wf-divider">
               {_l.CarRental_sec_driver_aboutYou}
             </h2>
             <div class="slds-grid slds-gutters_medium slds-wrap">
@@ -25,6 +25,7 @@
                   value={data.fullName}
                   required={required.fullName}
                   error={errors.fullName}
+                  read-only={_readOnly.fullName}
                   onchange={changeHandler}
                 ></prolet-input-text>
               </div>
@@ -36,6 +37,7 @@
                   value={data.email}
                   required={required.email}
                   error={errors.email}
+                  read-only={_readOnly.email}
                   onchange={changeHandler}
                 ></prolet-input-text>
               </div>
@@ -47,13 +49,14 @@
                   value={data.licenceNumber}
                   required={required.licenceNumber}
                   error={errors.licenceNumber}
+                  read-only={_readOnly.licenceNumber}
                   onchange={changeHandler}
                 ></prolet-input-text>
               </div>
             </div>
           </section>
           <section class="wm-section wm-box">
-            <h2 class="eh-header eh-divider">
+            <h2 class="wf-header wf-divider">
               {_l.CarRental_sec_driver_licence}
             </h2>
             <div class="slds-grid slds-gutters_medium slds-wrap">
@@ -65,6 +68,7 @@
                   value={data.licenceDate}
                   required={required.licenceDate}
                   error={errors.licenceDate}
+                  read-only={_readOnly.licenceDate}
                   onchange={changeHandler}
                 ></prolet-input-text>
               </div>
@@ -76,6 +80,7 @@
                   value={data.age}
                   required={required.age}
                   error={errors.age}
+                  read-only={_readOnly.age}
                   onchange={changeHandler}
                 ></prolet-input-text>
               </div>
@@ -88,6 +93,7 @@
                   checked={data.experienced}
                   required={required.experienced}
                   error={errors.experienced}
+                  read-only={_readOnly.experienced}
                   onchange={changeHandler}
                 ></prolet-input-checkbox>
               </div>

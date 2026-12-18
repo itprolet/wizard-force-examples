@@ -8,7 +8,7 @@
     state={state}
     errors={errors}
   >
-    <article class="eh-page">
+    <article class="wf-page">
       <section>
         <div class="slds-m-around_medium">
           <!-- WIZARD-MAKER:layout (arranged with "npm run make layout") -->
@@ -21,6 +21,7 @@
                 value={data.plan}
                 required={required.plan}
                 error={errors.plan}
+                read-only={_readOnly.plan}
                 onchange={changeHandler}
               ></prolet-input-combobox>
             </div>
@@ -32,6 +33,7 @@
                 value={data.startDate}
                 required={required.startDate}
                 error={errors.startDate}
+                read-only={_readOnly.startDate}
                 onchange={changeHandler}
               ></prolet-input-text>
             </div>
@@ -43,6 +45,7 @@
                 value={data.familyMembers}
                 required={required.familyMembers}
                 error={errors.familyMembers}
+                read-only={_readOnly.familyMembers}
                 onchange={changeHandler}
               ></prolet-input-text>
             </div>
@@ -58,6 +61,7 @@
                   value={data.familyNames}
                   required={required.familyNames}
                   error={errors.familyNames}
+                  read-only={_readOnly.familyNames}
                   onchange={changeHandler}
                   multiline
                 ></prolet-input-text>
@@ -75,6 +79,7 @@
                   value={data.premiumWishes}
                   required={required.premiumWishes}
                   error={errors.premiumWishes}
+                  read-only={_readOnly.premiumWishes}
                   onchange={changeHandler}
                   multiline
                 ></prolet-input-text>
@@ -89,6 +94,7 @@
                 checked={data.hasCompany}
                 required={required.hasCompany}
                 error={errors.hasCompany}
+                read-only={_readOnly.hasCompany}
                 onchange={changeHandler}
               ></prolet-input-checkbox>
             </div>

@@ -41,6 +41,10 @@ export default class WizardComplaintSummary extends WizardPageBase {
 
   /** The GDPR tick changed: kept here, it goes with the submit */
   handleAgree(event) {
+    // a submitted wizard is only looked at: the box keeps what was sent
+    if (this.isLockedWizard) {
+      return;
+    }
     this.complaintAgreeGdpr =
       (event.detail?.checked ?? event.target?.checked) === true;
   }
@@ -156,7 +160,12 @@ export default class WizardComplaintSummary extends WizardPageBase {
 
   /** A locked wizard was submitted already: Submit is not offered again, and Back is the wizard's */
   get showOwnButtons() {
-    return !isLockedState(this.state);
+    return !this.isLockedWizard;
+  }
+
+  /** Submitted and only looked at: the GDPR box can not be changed any more */
+  get isLockedWizard() {
+    return isLockedState(this.state);
   }
 
   /**

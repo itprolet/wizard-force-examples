@@ -1,5 +1,5 @@
 <template>
-  <article class="eh-page">
+  <article class="wf-page">
     <!-- Success state after submit -->
     <template lwc:if={isSubmitted}>
       <section>
@@ -25,7 +25,7 @@
 
       <!-- Section: Attendance -->
       <section>
-        <h2 class="eh-header eh-divider">Attendance</h2>
+        <h2 class="wf-header wf-divider">Attendance</h2>
         <div class="slds-grid slds-gutters_x-small slds-wrap">
           <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
             <prolet-input-text
@@ -40,7 +40,7 @@
 
       <!-- Section: Selected Sessions (datatable) -->
       <section>
-        <h2 class="eh-header eh-divider">Selected Sessions</h2>
+        <h2 class="wf-header wf-divider">Selected Sessions</h2>
         <!--
           elemDatatable usage:
           - columns  → array of { fieldName, label, align? }
@@ -56,7 +56,7 @@
       <!-- Section: In-Person Preferences (shown only when they were collected) -->
       <template lwc:if={hasPreferences}>
         <section>
-          <h2 class="eh-header eh-divider">In-Person Preferences</h2>
+          <h2 class="wf-header wf-divider">In-Person Preferences</h2>
           <div class="slds-grid slds-gutters_x-small slds-wrap">
             <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
               <prolet-input-text
@@ -96,7 +96,7 @@
 
       <!-- Section: Contact Details -->
       <section>
-        <h2 class="eh-header eh-divider">Contact Details</h2>
+        <h2 class="wf-header wf-divider">Contact Details</h2>
         <div class="slds-grid slds-gutters_x-small slds-wrap">
           <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
             <prolet-input-text
@@ -171,7 +171,7 @@
         The wizard hides its own prev/next when navigationByChild = true in Rules.
       -->
       <div
-        class="eh-wizard-buttons slds-grid slds-grid_align-spread slds-m-top_large"
+        class="wf-wizard-buttons slds-grid slds-grid_align-spread slds-m-top_large"
       >
         <prolet-input-button onclicked={handleBack} disabled={isSubmitting}>
           {_l.Showcase_act_back}

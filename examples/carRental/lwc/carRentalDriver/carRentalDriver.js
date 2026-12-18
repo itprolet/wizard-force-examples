@@ -51,12 +51,15 @@ export default class CarRentalDriver extends LightningElement {
   }
 
   @api readOnly;
+  /** Read-only fields: every field of a locked wizard (only looked at) */
+  get _readOnly() {
+    return this.readOnly || {};
+  }
   @api visible;
   @api hints;
   @api patterns;
   @api messages;
-  // WIZARD-MAKER optional: uncomment when the HTML uses read-only / hint / pattern / message / hidden
-  // get _readOnly() { return this.readOnly || {}; }
+  // WIZARD-MAKER optional: uncomment when the HTML uses hint / pattern / message / hidden
   // get _visible() { return this.visible || {}; }
   // get _hints() { return this.hints || {}; }
   // get _patterns() { return this.patterns || {}; }

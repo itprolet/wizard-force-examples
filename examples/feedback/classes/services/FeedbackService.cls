@@ -4,7 +4,7 @@
  */
 public inherited sharing class FeedbackService implements IFeedbackService {
 
-    private static final prolet.IWizardSelector selector = prolet.WizardSelector.newInstance();
+    private static final prolet.WizardSelector selector = prolet.WizardSelector.newInstance();
 
     public Id submitFeedback(Id wizardId, Boolean agreedToGdpr) {
         // ACTIVE, and the user went through every page: a second click on Submit is refused here
