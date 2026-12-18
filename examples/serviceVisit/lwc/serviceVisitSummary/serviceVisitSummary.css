@@ -16,9 +16,9 @@
   flex: none;
   padding: var(--wf-spacing-smallest) var(--wf-spacing-small);
   border: 1px solid transparent;
-  border-radius: var(--border-button-radius);
+  border-radius: var(--wf-border-button-radius);
   background: none;
-  color: var(--color-regular);
+  color: var(--wf-color-regular);
   font: inherit;
   font-size: var(--wf-font-size-small);
   font-weight: bold;
@@ -28,7 +28,7 @@
 }
 .summary-edit:hover,
 .summary-edit:focus-visible {
-  background-color: color-mix(in srgb, var(--color-active) 30%, white);
+  background-color: color-mix(in srgb, var(--wf-color-active) 30%, white);
   text-decoration: none;
 }
 
@@ -38,9 +38,9 @@
   padding: 0 var(--wf-spacing-larger);
 }
 .summary-button.back {
-  background-color: var(--color-white) !important;
-  color: var(--color-regular) !important;
-  border: 1px solid var(--color-regular) !important;
+  background-color: var(--wf-color-white) !important;
+  color: var(--wf-color-regular) !important;
+  border: 1px solid var(--wf-color-regular) !important;
 }
 /* Submit while its request runs: a small turning ring, as on the frame's Next */
 .summary-button.busy {

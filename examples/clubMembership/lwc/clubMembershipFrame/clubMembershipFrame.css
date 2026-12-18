@@ -74,8 +74,8 @@
     margin-left: calc(-1 * var(--wf-spacing-regular));
     margin-right: calc(-1 * var(--wf-spacing-regular));
     padding: var(--wf-spacing-smaller) var(--wf-spacing-regular);
-    background-color: var(--color-white);
-    box-shadow: 0 -0.25rem 0.75rem var(--color-shadow);
+    background-color: var(--wf-color-white);
+    box-shadow: 0 -0.25rem 0.75rem var(--wf-color-shadow);
   }
 }
 
@@ -95,9 +95,9 @@
   padding: 0 var(--wf-spacing-larger);
 }
 .frame-button.back {
-  background-color: var(--color-white) !important;
-  color: var(--color-regular) !important;
-  border: 1px solid var(--color-regular) !important;
+  background-color: var(--wf-color-white) !important;
+  color: var(--wf-color-regular) !important;
+  border: 1px solid var(--wf-color-regular) !important;
 }
 @media (max-width: 30em) {
   /* on a phone the buttons are easy to hit */

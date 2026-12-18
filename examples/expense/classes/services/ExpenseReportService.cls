@@ -54,7 +54,7 @@ public inherited sharing class ExpenseReportService implements IExpenseReportSer
             'domestic' => 40, 'eu' => 90, 'international' => 120
     };
 
-    private static final prolet.IWizardSelector selector = prolet.WizardSelector.newInstance();
+    private static final prolet.WizardSelector selector = prolet.WizardSelector.newInstance();
 
     // ------------------------------------------------------------------ submit
 

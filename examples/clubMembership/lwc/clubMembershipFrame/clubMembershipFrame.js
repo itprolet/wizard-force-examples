@@ -194,7 +194,7 @@ export default class ClubMembershipFrame extends LightningElement {
       label: this.text(step),
       className: index < current ? "step passed" : "step",
       // only a step before the current one can be pressed (the others are disabled buttons)
-      clickable: index < current
+      disabled: index >= current
     }));
   }
 

@@ -5,7 +5,7 @@
  */
 public inherited sharing class ComplaintService implements IComplaintService {
 
-    private static final prolet.IWizardSelector selector = prolet.WizardSelector.newInstance();
+    private static final prolet.WizardSelector selector = prolet.WizardSelector.newInstance();
 
     public Id submitComplaint(Id wizardId, Boolean agreedToGdpr) {
         // ACTIVE, and the user went through every page: a second click on Submit is refused here
